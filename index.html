@@ -6,15 +6,16 @@
   <title>မောင်တရုတ် 2D 3D</title>
   <style>
     :root {
-      --bg: #0b0e14;
-      --card: #131822;
-      --card-2: #19202e;
+      --bg: #07090e;
+      --card: #111620;
+      --card-2: #171e2b;
       --text: #eef2f7;
       --muted: #9aa6b8;
       --silver: #cfd8e3;
+      --gold: #d4af37;
+      --gold-soft: rgba(212, 175, 55, 0.16);
+      --emerald: #10b981;
       --accent: #38bdf8;
-      --accent-2: #22c55e;
-      --gold: #f59e0b;
       --danger: #ef4444;
       --border: rgba(255, 255, 255, 0.09);
     }
@@ -22,7 +23,10 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Myanmar", sans-serif;
-      background: radial-gradient(circle at top, #172030 0%, var(--bg) 60%);
+      background:
+        radial-gradient(circle at top center, rgba(212, 175, 55, 0.08), transparent 45%),
+        radial-gradient(circle at bottom right, rgba(38, 165, 228, 0.08), transparent 40%),
+        var(--bg);
       color: var(--text);
       min-height: 100vh;
       padding: 16px;
@@ -39,12 +43,12 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      background: linear-gradient(145deg, #1d2638, #0f141e);
-      border: 1px solid rgba(207, 216, 227, 0.22);
+      background: linear-gradient(145deg, #1b2332, #0d121c);
+      border: 1px solid rgba(212, 175, 55, 0.25);
       border-radius: 16px;
       padding: 12px 16px;
       margin-bottom: 14px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.5);
     }
 
     .brand-wrap {
@@ -59,10 +63,10 @@
       gap: 6px;
       padding: 7px 11px;
       border-radius: 13px;
-      background: linear-gradient(155deg, #384661, #141b29 55%, #0c1018);
-      border: 1px solid rgba(226, 232, 240, 0.45);
+      background: linear-gradient(155deg, #323f57, #131926 55%, #0a0e15);
+      border: 1px solid rgba(212, 175, 55, 0.45);
       box-shadow:
-        inset 0 1px 1px rgba(255,255,255,0.45),
+        inset 0 1px 1px rgba(255,255,255,0.4),
         inset 0 -2px 4px rgba(0,0,0,0.6),
         0 8px 18px rgba(0,0,0,0.65);
     }
@@ -72,29 +76,28 @@
       padding: 2px 7px;
       border-radius: 7px;
       color: #090d16;
-      background: linear-gradient(145deg, #ffffff, #cbd5e1 55%, #94a3b8);
-      box-shadow: 0 2px 5px rgba(0,0,0,0.45);
+      background: linear-gradient(145deg, #f8fafc, #cbd5e1 55%, #94a3b8);
     }
     .logo-sep {
       font-size: 0.78rem;
       font-weight: 800;
-      color: #94a3b8;
+      color: var(--gold);
     }
     .logo-badge-3d {
       font-size: 0.8rem;
       font-weight: 900;
       padding: 2px 7px;
       border-radius: 7px;
-      color: #ffffff;
-      background: linear-gradient(145deg, #38bdf8, #2563eb 65%, #1d4ed8);
-      box-shadow: 0 2px 9px rgba(56, 189, 248, 0.55);
+      color: #0b0e14;
+      background: linear-gradient(145deg, #f5d77f, #d4af37 65%, #a8831f);
+      box-shadow: 0 2px 9px rgba(212, 175, 55, 0.45);
     }
 
     .brand {
       font-size: 1.12rem;
       font-weight: 800;
       letter-spacing: 0.4px;
-      background: linear-gradient(135deg, #ffffff, var(--silver), var(--accent));
+      background: linear-gradient(135deg, #ffffff, var(--silver), #f5d77f);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
@@ -126,19 +129,19 @@
     button:active { transform: translateY(0); }
 
     .btn-primary {
-      background: linear-gradient(135deg, #0284c7, #2563eb);
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
       border: none;
       color: #fff;
     }
     .btn-success {
-      background: linear-gradient(135deg, #16a34a, #059669);
+      background: linear-gradient(135deg, #10b981, #059669);
       border: none;
       color: #fff;
     }
     .btn-owner {
-      background: linear-gradient(135deg, #334155, #1e293b);
-      border: 1px solid rgba(245, 158, 11, 0.45);
-      color: #fde68a;
+      background: linear-gradient(135deg, #2b3242, #181e29);
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      color: #f5d77f;
     }
     .btn-danger {
       background: rgba(239, 68, 68, 0.16);
@@ -147,7 +150,7 @@
     }
 
     select, input {
-      background: #0d1118;
+      background: #0b0f17;
       color: var(--text);
       padding: 10px 12px;
       width: 100%;
@@ -155,17 +158,17 @@
     select.lang-select { width: auto; padding: 8px 10px; }
 
     .card {
-      background: linear-gradient(160deg, #151b26, #111620);
+      background: linear-gradient(160deg, rgba(21, 27, 38, 0.95), rgba(13, 18, 28, 0.95));
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 16px;
       margin-bottom: 14px;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+      box-shadow: 0 10px 28px rgba(0,0,0,0.32);
     }
 
     .owner-card {
-      background: linear-gradient(155deg, #1d2230, #121622);
-      border: 1px solid rgba(245, 158, 11, 0.35);
+      background: linear-gradient(155deg, #1d2230, #111520);
+      border: 1px solid rgba(212, 175, 55, 0.4);
     }
 
     .card-title {
@@ -178,6 +181,75 @@
       justify-content: space-between;
       gap: 8px;
     }
+
+    /* LIVE CLOCK BAR */
+    .live-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #0a0e16;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+    }
+    .live-status-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+    .pulse-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
+      animation: pulse 1.4s infinite;
+    }
+    .pulse-dot.closed {
+      background: var(--danger);
+      box-shadow: 0 0 10px var(--danger);
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+    .live-clock {
+      font-variant-numeric: tabular-nums;
+      font-size: 1rem;
+      font-weight: 800;
+      color: #f8fafc;
+      letter-spacing: 0.6px;
+    }
+
+    .time-strip {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 540px) {
+      .time-strip { grid-template-columns: 1fr; }
+    }
+    .time-box {
+      background: #0c111b;
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      border-radius: 12px;
+      padding: 11px 13px;
+    }
+    .time-title { font-size: 0.78rem; color: var(--muted); margin-bottom: 4px; }
+    .time-val { font-size: 1.02rem; font-weight: 800; color: #f5d77f; }
+    .time-countdown {
+      margin-top: 4px;
+      font-size: 0.82rem;
+      font-variant-numeric: tabular-nums;
+      color: #6ee7b7;
+      font-weight: 600;
+    }
+    .time-countdown.closed { color: #fca5a5; }
 
     .grid-2 {
       display: grid;
@@ -208,32 +280,15 @@
       border-radius: 12px;
     }
     .tab-btn.active {
-      background: linear-gradient(135deg, #0ea5e9, #2563eb);
-      color: #fff;
-      border: 1px solid rgba(255,255,255,0.2);
-      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.35);
+      background: linear-gradient(135deg, #d4af37, #a8831f);
+      color: #090d16;
+      border: 1px solid rgba(255,255,255,0.28);
+      box-shadow: 0 6px 18px rgba(212, 175, 55, 0.28);
     }
-
-    .time-strip {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-    @media (max-width: 540px) {
-      .time-strip { grid-template-columns: 1fr; }
-    }
-    .time-box {
-      background: #0e131d;
-      border: 1px solid rgba(207, 216, 227, 0.14);
-      border-radius: 12px;
-      padding: 10px 12px;
-    }
-    .time-title { font-size: 0.78rem; color: var(--muted); margin-bottom: 3px; }
-    .time-val { font-size: 0.98rem; font-weight: 700; color: #fde68a; }
 
     .grid-num-wrap {
       background: #090c12;
-      border: 1px solid rgba(207, 216, 227, 0.22);
+      border: 1px solid rgba(207, 216, 227, 0.18);
       border-radius: 14px;
       padding: 14px;
       margin-bottom: 14px;
@@ -252,18 +307,14 @@
       color: var(--silver);
       margin-bottom: 12px;
     }
-    .range-select-wrap {
-      margin-bottom: 12px;
-    }
+    .range-select-wrap { margin-bottom: 12px; }
     .grid-10 {
       display: grid;
       grid-template-columns: repeat(10, minmax(0, 1fr));
       gap: 6px;
     }
     @media (max-width: 560px) {
-      .grid-10 {
-        grid-template-columns: repeat(5, minmax(0, 1fr));
-      }
+      .grid-10 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
     }
     .cell-num {
       padding: 10px 4px;
@@ -279,14 +330,14 @@
     }
     .cell-num:hover {
       background: #1e2a3d;
-      border-color: rgba(56, 189, 248, 0.6);
+      border-color: rgba(212, 175, 55, 0.65);
       transform: translateY(-1px);
     }
     .cell-num.selected {
-      background: linear-gradient(135deg, #0ea5e9, #2563eb);
-      color: #ffffff;
+      background: linear-gradient(135deg, #d4af37, #a8831f);
+      color: #090d16;
       border-color: #ffffff;
-      box-shadow: 0 4px 12px rgba(56, 189, 248, 0.45);
+      box-shadow: 0 4px 12px rgba(212, 175, 55, 0.45);
     }
     .grid-num-footer {
       text-align: center;
@@ -319,16 +370,18 @@
     }
 
     .preview-box {
-      background: #0d121b;
-      border: 1px dashed rgba(207, 216, 227, 0.25);
+      background: #0a0e16;
+      border: 1px dashed rgba(212, 175, 55, 0.35);
       border-radius: 12px;
-      padding: 10px 12px;
+      padding: 12px;
       margin-top: 12px;
       font-size: 0.88rem;
       color: var(--silver);
       white-space: pre-line;
+      line-height: 1.5;
     }
 
+    /* OFFICIAL TELEGRAM BLUE & VIBER PURPLE */
     .contact-bar {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -338,7 +391,6 @@
     @media (max-width: 540px) {
       .contact-bar { grid-template-columns: 1fr; }
     }
-
     .contact-link {
       display: flex;
       align-items: center;
@@ -349,24 +401,16 @@
       padding: 12px 14px;
       border-radius: 12px;
       color: #fff;
-      box-shadow: 0 6px 16px rgba(0,0,0,0.28);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.3);
       transition: 0.15s ease;
     }
     .contact-link:hover { filter: brightness(1.1); transform: translateY(-1px); }
-    .tg-btn { background: linear-gradient(135deg, #2AABEE, #1679B8); }
-    .vb-btn { background: linear-gradient(135deg, #7360F2, #543FD6); }
+    .tg-btn { background: linear-gradient(135deg, #26A5E4, #1D8CC4); }
+    .vb-btn { background: linear-gradient(135deg, #7360F2, #5A46E2); }
 
-    .icon-svg {
-      width: 22px;
-      height: 22px;
-      flex-shrink: 0;
-    }
+    .icon-svg { width: 22px; height: 22px; flex-shrink: 0; }
 
-    .filter-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
+    .filter-row { display: flex; flex-wrap: wrap; gap: 6px; }
     .filter-btn {
       padding: 6px 12px;
       font-size: 0.82rem;
@@ -376,9 +420,9 @@
       border: 1px solid var(--border);
     }
     .filter-btn.active {
-      background: rgba(56, 189, 248, 0.2);
-      color: #e0f2fe;
-      border-color: rgba(56, 189, 248, 0.55);
+      background: var(--gold-soft);
+      color: #f5d77f;
+      border-color: rgba(212, 175, 55, 0.55);
     }
 
     .table-wrap {
@@ -386,7 +430,7 @@
       overflow-x: auto;
       border: 1px solid var(--border);
       border-radius: 12px;
-      background: #0d121b;
+      background: #0c1018;
     }
     table.num-table {
       width: 100%;
@@ -407,12 +451,10 @@
       white-space: nowrap;
     }
     .num-table tbody tr:hover {
-      background: rgba(56, 189, 248, 0.07);
+      background: rgba(212, 175, 55, 0.08);
       cursor: pointer;
     }
-    .num-table tbody tr:last-child td {
-      border-bottom: none;
-    }
+    .num-table tbody tr:last-child td { border-bottom: none; }
 
     .badge {
       display: inline-block;
@@ -423,14 +465,14 @@
       letter-spacing: 0.4px;
     }
     .badge-2d {
-      background: rgba(203, 213, 225, 0.18);
+      background: rgba(203, 213, 225, 0.16);
       color: #f8fafc;
       border: 1px solid rgba(203, 213, 225, 0.35);
     }
     .badge-3d {
-      background: rgba(56, 189, 248, 0.18);
-      color: #7dd3fc;
-      border: 1px solid rgba(56, 189, 248, 0.4);
+      background: rgba(212, 175, 55, 0.18);
+      color: #f5d77f;
+      border: 1px solid rgba(212, 175, 55, 0.45);
     }
     .num-cell {
       font-size: 1.12rem;
@@ -475,9 +517,7 @@
 
     <!-- OWNER PIN PROMPT -->
     <div id="ownerPinCard" class="card owner-card hidden">
-      <div class="card-title">
-        <span id="ownerPinTitle"></span>
-      </div>
+      <div class="card-title"><span id="ownerPinTitle"></span></div>
       <p id="ownerPinDesc" class="muted" style="margin-bottom: 10px;"></p>
       <div class="grid-2">
         <div>
@@ -530,9 +570,7 @@
 
     <!-- ACCOUNT REGISTER / LOGIN VIEW -->
     <div id="authCard" class="card">
-      <div class="card-title">
-        <span id="authTitle"></span>
-      </div>
+      <div class="card-title"><span id="authTitle"></span></div>
       <p id="authDesc" class="muted" style="margin-bottom: 12px;"></p>
       <div class="grid-2">
         <div>
@@ -551,16 +589,26 @@
 
     <!-- MAIN 2D / 3D DASHBOARD -->
     <div id="mainDashboard" class="hidden">
-      <!-- Schedule & Quick Contact Card -->
+      <!-- Live Clock, Schedule & Quick Contact Card -->
       <div class="card">
+        <div class="live-bar">
+          <div class="live-status-wrap">
+            <span id="liveDot" class="pulse-dot"></span>
+            <span id="liveStatusText">LIVE</span>
+          </div>
+          <div id="liveClockDisplay" class="live-clock">--:--:-- --</div>
+        </div>
+
         <div class="time-strip">
           <div class="time-box">
             <div id="dispResultTimeLabel" class="time-title"></div>
             <div id="dispResultTimeVal" class="time-val">-</div>
+            <div id="countdownResultVal" class="time-countdown"></div>
           </div>
           <div class="time-box">
             <div id="dispCutoffTimeLabel" class="time-title"></div>
             <div id="dispCutoffTimeVal" class="time-val">-</div>
+            <div id="countdownCutoffVal" class="time-countdown"></div>
           </div>
         </div>
 
@@ -611,11 +659,9 @@
         </div>
       </div>
 
-      <!-- ENTRY FORM (AUTO-OPENS WHEN A NUMBER IS PICKED) -->
+      <!-- ENTRY FORM -->
       <div id="entrySectionCard" class="card hidden">
-        <div class="card-title">
-          <span id="entryCardTitle"></span>
-        </div>
+        <div class="card-title"><span id="entryCardTitle"></span></div>
         <div class="grid-2">
           <div>
             <label id="lblNumber" for="numInput"></label>
@@ -745,7 +791,11 @@
         errDate: "ရက်စွဲ ရွေးချယ်ပါ။",
         errPin: "Owner PIN မှားယွင်းနေပါသည်။",
         savedOwner: "Owner အချိန်များ သိမ်းဆည်းပြီးပါပြီ။",
-        previewPrefix: "ပို့မည့် ဂဏန်းအချက်အလက်"
+        previewPrefix: "ပို့မည့် ဂဏန်းအချက်အလက်",
+        liveOpen: "LIVE • တင်ရန် ဖွင့်ထားသည်",
+        liveClosed: "CLOSED • တင်ရန် အချိန်ပြည့်ပါပြီ",
+        leftText: "ကျန်ချိန်:",
+        passedText: "အချိန်ကျော်ပြီးပါပြီ"
       },
       en: {
         ownerToggleBtn: "Owner",
@@ -801,7 +851,11 @@
         errDate: "Please select a date.",
         errPin: "Incorrect Owner PIN.",
         savedOwner: "Owner schedule settings saved.",
-        previewPrefix: "Number Summary to Send"
+        previewPrefix: "Number Summary to Send",
+        liveOpen: "LIVE • OPEN FOR ENTRY",
+        liveClosed: "CLOSED • CUTOFF PASSED",
+        leftText: "Remaining:",
+        passedText: "Time passed"
       }
     };
 
@@ -826,6 +880,78 @@
 
     function setOwnerConfig(cfg) {
       localStorage.setItem("shadow_2d3d_owner_cfg", JSON.stringify(cfg));
+    }
+
+    function parseTimeToTodayDate(timeStr) {
+      const m = String(timeStr || "").trim().match(/^(\d{1,2}):(\d{2})(?:\s*(AM|PM))?$/i);
+      if (!m) return null;
+      let hours = parseInt(m[1], 10);
+      const mins = parseInt(m[2], 10);
+      const ampm = m[3] ? m[3].toUpperCase() : null;
+      if (ampm === "PM" && hours < 12) hours += 12;
+      if (ampm === "AM" && hours === 12) hours = 0;
+      const d = new Date();
+      d.setHours(hours, mins, 0, 0);
+      return d;
+    }
+
+    function formatDuration(ms) {
+      const totalSec = Math.floor(ms / 1000);
+      const h = Math.floor(totalSec / 3600);
+      const m = Math.floor((totalSec % 3600) / 60);
+      const s = totalSec % 60;
+      return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function updateLiveClockAndCountdowns() {
+      const now = new Date();
+      const clockEl = document.getElementById("liveClockDisplay");
+      if (clockEl) {
+        clockEl.textContent = now.toLocaleTimeString("en-US", {
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: true
+        });
+      }
+
+      const cfg = getOwnerConfig();
+      const resStr = currentMode === "2D" ? cfg.result2D : cfg.result3D;
+      const cutStr = currentMode === "2D" ? cfg.cutoff2D : cfg.cutoff3D;
+
+      const resDate = parseTimeToTodayDate(resStr);
+      const cutDate = parseTimeToTodayDate(cutStr);
+
+      const resCd = document.getElementById("countdownResultVal");
+      const cutCd = document.getElementById("countdownCutoffVal");
+      const dot = document.getElementById("liveDot");
+      const statusTxt = document.getElementById("liveStatusText");
+
+      if (resDate && resCd) {
+        const diff = resDate - now;
+        if (diff > 0) {
+          resCd.textContent = `${t("leftText")} ${formatDuration(diff)}`;
+          resCd.classList.remove("closed");
+        } else {
+          resCd.textContent = t("passedText");
+          resCd.classList.add("closed");
+        }
+      }
+
+      if (cutDate && cutCd) {
+        const diff = cutDate - now;
+        if (diff > 0) {
+          cutCd.textContent = `${t("leftText")} ${formatDuration(diff)}`;
+          cutCd.classList.remove("closed");
+          if (dot) dot.classList.remove("closed");
+          if (statusTxt) statusTxt.textContent = t("liveOpen");
+        } else {
+          cutCd.textContent = t("passedText");
+          cutCd.classList.add("closed");
+          if (dot) dot.classList.add("closed");
+          if (statusTxt) statusTxt.textContent = t("liveClosed");
+        }
+      }
     }
 
     function toggleOwnerLogin() {
@@ -1033,6 +1159,7 @@
       const cutTime = currentMode === "2D" ? cfg.cutoff2D : cfg.cutoff3D;
       document.getElementById("dispResultTimeVal").textContent = `${currentMode} • ${resTime}`;
       document.getElementById("dispCutoffTimeVal").textContent = `${currentMode} • ${cutTime}`;
+      updateLiveClockAndCountdowns();
     }
 
     function saveNumberEntry() {
@@ -1259,6 +1386,7 @@
     init3DRangeSelect();
     setLang(currentLang);
     selectMode("2D");
+    setInterval(updateLiveClockAndCountdowns, 1000);
   </script>
 </body>
 </html>
