@@ -53,7 +53,6 @@
       gap: 12px;
     }
 
-    /* 3D Metallic Web Logo */
     .web-logo-3d {
       display: inline-flex;
       align-items: center;
@@ -145,11 +144,6 @@
       background: rgba(239, 68, 68, 0.16);
       border-color: rgba(239, 68, 68, 0.4);
       color: #fca5a5;
-    }
-    .btn-roll {
-      background: linear-gradient(135deg, #334155, #1e293b);
-      border: 1px solid rgba(207, 216, 227, 0.28);
-      color: #f8fafc;
     }
 
     select, input {
@@ -257,23 +251,92 @@
     .time-title { font-size: 0.78rem; color: var(--muted); margin-bottom: 3px; }
     .time-val { font-size: 0.98rem; font-weight: 700; color: #fde68a; }
 
-    .drop-banner {
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(15, 23, 42, 0.9));
-      border: 1px solid rgba(56, 189, 248, 0.35);
+    /* 2D & 3D NUMBER TABLES (10x10 Grid) */
+    .grid-num-wrap {
+      background: #090c12;
+      border: 1px solid rgba(207, 216, 227, 0.22);
       border-radius: 14px;
-      padding: 12px 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .grid-num-header {
+      text-align: center;
+      font-weight: 800;
+      letter-spacing: 1px;
+      font-size: 1.05rem;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+    .grid-num-sub {
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--silver);
       margin-bottom: 12px;
+    }
+    .range-select-wrap {
+      margin-bottom: 12px;
+    }
+    .grid-10 {
+      display: grid;
+      grid-template-columns: repeat(10, minmax(0, 1fr));
+      gap: 6px;
+    }
+    @media (max-width: 560px) {
+      .grid-10 {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+    }
+    .cell-num {
+      padding: 10px 4px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 0.96rem;
+      border-radius: 8px;
+      background: #141b27;
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      cursor: pointer;
+      transition: 0.12s ease;
+    }
+    .cell-num:hover {
+      background: #1e2a3d;
+      border-color: rgba(56, 189, 248, 0.6);
+      transform: translateY(-1px);
+    }
+    .cell-num.selected {
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
+      color: #ffffff;
+      border-color: #ffffff;
+      box-shadow: 0 4px 12px rgba(56, 189, 248, 0.45);
+    }
+    .grid-num-footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 10px;
+    }
+    .pager-row {
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
       gap: 10px;
     }
-    .drop-num {
-      font-size: 1.6rem;
-      font-weight: 900;
-      color: #7dd3fc;
-      letter-spacing: 2px;
+    .pager-btn {
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .pager-btn.next {
+      background: #ffffff;
+      color: #0b0e14;
+      border: none;
+    }
+    .pager-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
     }
 
     .preview-box {
@@ -320,7 +383,6 @@
       flex-shrink: 0;
     }
 
-    /* 2D / 3D Number Table Styles */
     .filter-row {
       display: flex;
       flex-wrap: wrap;
@@ -432,7 +494,7 @@
       </div>
     </div>
 
-    <!-- OWNER PIN PROMPT (ONLY SHOWN WHEN CLICKED) -->
+    <!-- OWNER PIN PROMPT -->
     <div id="ownerPinCard" class="card owner-card hidden">
       <div class="card-title">
         <span id="ownerPinTitle"></span>
@@ -450,7 +512,7 @@
       </div>
     </div>
 
-    <!-- OWNER-ONLY SCHEDULE EDITOR (ONLY VISIBLE TO OWNER) -->
+    <!-- OWNER-ONLY SCHEDULE EDITOR -->
     <div id="ownerPanelCard" class="card owner-card hidden">
       <div class="card-title">
         <span id="ownerPanelTitle"></span>
@@ -528,7 +590,6 @@
           </div>
         </div>
 
-        <!-- Result Time & Cutoff Time Display -->
         <div class="time-strip">
           <div class="time-box">
             <div id="dispResultTimeLabel" class="time-title"></div>
@@ -560,29 +621,43 @@
         </div>
       </div>
 
-      <!-- Mode Switcher: Clicking 2D drops 2D number, Clicking 3D drops 3D number -->
+      <!-- MODE TABS -->
       <div class="tabs">
-        <button id="tab2D" class="tab-btn active" onclick="selectAndDrop('2D')"></button>
-        <button id="tab3D" class="tab-btn" onclick="selectAndDrop('3D')"></button>
+        <button id="tab2D" class="tab-btn active" onclick="selectMode('2D')"></button>
+        <button id="tab3D" class="tab-btn" onclick="selectMode('3D')"></button>
       </div>
 
-      <!-- Dropped Number & Entry Form -->
-      <div class="card">
-        <div class="drop-banner">
-          <div>
-            <div id="droppedLabel" class="muted"></div>
-            <div id="droppedValue" class="drop-num">--</div>
-          </div>
-          <button id="redropBtn" class="btn-roll" onclick="dropNumber(currentMode)"></button>
-        </div>
+      <!-- 2D NUMBER TABLE (00 - 99) -->
+      <div id="grid2DSection" class="grid-num-wrap">
+        <div class="grid-num-header">2D NUMBER TABLE</div>
+        <div id="grid2DContainer" class="grid-10"></div>
+        <div id="grid2DFooter" class="grid-num-footer">စုစုပေါင်း 100 လုံး (00–99)</div>
+      </div>
 
+      <!-- 3D NUMBER TABLE (000 - 999) WITHOUT "အပိုင်း 1 / 10" -->
+      <div id="grid3DSection" class="grid-num-wrap hidden">
+        <div class="grid-num-header">3D NUMBER TABLE</div>
+        <div class="grid-num-sub">000 – 999</div>
+        <div class="range-select-wrap">
+          <select id="range3DSelect" onchange="change3DRange(Number(this.value))"></select>
+        </div>
+        <div id="grid3DContainer" class="grid-10"></div>
+        <div id="grid3DFooter" class="grid-num-footer">ဂဏန်း 100 လုံး</div>
+        <div class="pager-row">
+          <button id="prev3DBtn" type="button" class="pager-btn" onclick="step3DRange(-1)">ရှေ့</button>
+          <button id="next3DBtn" type="button" class="pager-btn next" onclick="step3DRange(1)">နောက်</button>
+        </div>
+      </div>
+
+      <!-- ENTRY FORM (AUTO-OPENS WHEN A NUMBER IS PICKED) -->
+      <div id="entrySectionCard" class="card hidden">
         <div class="card-title">
           <span id="entryCardTitle"></span>
         </div>
         <div class="grid-2">
           <div>
             <label id="lblNumber" for="numInput"></label>
-            <input id="numInput" type="text" maxlength="2" inputmode="numeric" placeholder="" oninput="updateLiveSendPreview()" />
+            <input id="numInput" type="text" maxlength="2" inputmode="numeric" placeholder="" oninput="syncSelectedCell(); updateLiveSendPreview();" />
           </div>
           <div>
             <label id="lblDate" for="dateInput"></label>
@@ -594,7 +669,6 @@
           <button id="saveNumBtn" class="btn-success" onclick="saveNumberEntry()"></button>
         </div>
 
-        <!-- View numbers & send directly to Telegram or Viber -->
         <div class="contact-bar" style="margin-top: 14px;">
           <a id="tgSubmitBtn" class="contact-link tg-btn" href="https://t.me/Xghksj" target="_blank" rel="noopener">
             <svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -612,7 +686,7 @@
         </div>
       </div>
 
-      <!-- 2D & 3D NUMBER TABLE -->
+      <!-- SAVED 2D & 3D HISTORY TABLE -->
       <div class="card">
         <div class="card-title">
           <span id="tableTitle"></span>
@@ -681,16 +755,17 @@
         latestTitle: "နောက်ဆုံးရ 2D / 3D ဂဏန်းများ",
         tab2D: "2D ဂဏန်းတင်ရန်",
         tab3D: "3D ဂဏန်းတင်ရန်",
-        dropped2D: "ကျလာသော 2D ဂဏန်း (2D)",
-        dropped3D: "ကျလာသော 3D ဂဏန်း (3D)",
-        redropBtn: "ဂဏန်းထပ်ကျစေရန်",
-        entry2DTitle: "2D ဂဏန်းနှင့် ရက်စွဲ ထည့်ရန်",
-        entry3DTitle: "3D ဂဏန်းနှင့် ရက်စွဲ ထည့်ရန်",
+        grid2DFooter: "စုစုပေါင်း 100 လုံး (00–99)",
+        grid3DFooter: "ဂဏန်း 100 လုံး",
+        prev3DBtn: "ရှေ့",
+        next3DBtn: "နောက်",
+        entry2DTitle: "2D ဂဏန်းတင်ရန် / ရက်စွဲထည့်ရန်",
+        entry3DTitle: "3D ဂဏန်းတင်ရန် / ရက်စွဲထည့်ရန်",
         lbl2DNum: "2D ဂဏန်း (၂ လုံး)",
         lbl3DNum: "3D ဂဏန်း (၃ လုံး)",
         lblDate: "ရက်စွဲ (Date)",
         saveNumBtn: "ဇယားထဲ သိမ်းမည်",
-        tableTitle: "ဂဏန်းကြည့်ရန် ဇယား (2D / 3D)",
+        tableTitle: "မှတ်တမ်းဇယား (2D / 3D)",
         tableHint: "ဇယားထဲက ဂဏန်းတစ်ခုခုကို နှိပ်ရင် ပို့မည့်အချက်အလက်ထဲ အလိုအလျောက် ထည့်ပေးပါမည်။",
         fltAll: "အားလုံး",
         thType: "အမျိုးအစား",
@@ -700,9 +775,9 @@
         thAction: "ဖျက်ရန်",
         tgBtnText: "Telegram သို့ သွားမည်",
         vbBtnText: "Viber သို့ သွားမည်",
-        tgSubmitText: "ဂဏန်းကြည့်ပြီး Telegram တင်မည်",
-        vbSubmitText: "ဂဏန်းကြည့်ပြီး Viber တင်မည်",
-        emptyHistory: "ဇယားထဲတွင် ဂဏန်း မရှိသေးပါ။",
+        tgSubmitText: "Telegram ဆက်သွယ်ရန်",
+        vbSubmitText: "Viber ဆက်သွယ်ရန်",
+        emptyHistory: "မှတ်တမ်း မရှိသေးပါ။",
         errAccount: "နာမည်နှင့် ဖုန်းနံပါတ် မှန်ကန်စွာ ထည့်ပါ။",
         err2D: "2D ဂဏန်းကို ဂဏန်း ၂ လုံး ထည့်ပါ။",
         err3D: "3D ဂဏန်းကို ဂဏန်း ၃ လုံး ထည့်ပါ။",
@@ -737,16 +812,17 @@
         latestTitle: "Latest 2D / 3D Numbers",
         tab2D: "2D Number Entry",
         tab3D: "3D Number Entry",
-        dropped2D: "Dropped 2D Number",
-        dropped3D: "Dropped 3D Number",
-        redropBtn: "Drop Again",
-        entry2DTitle: "Add 2D Number & Date",
-        entry3DTitle: "Add 3D Number & Date",
+        grid2DFooter: "Total 100 Numbers (00–99)",
+        grid3DFooter: "100 Numbers",
+        prev3DBtn: "Prev",
+        next3DBtn: "Next",
+        entry2DTitle: "2D Number Entry & Date",
+        entry3DTitle: "3D Number Entry & Date",
         lbl2DNum: "2D Number (2 digits)",
         lbl3DNum: "3D Number (3 digits)",
         lblDate: "Date",
         saveNumBtn: "Save to Table",
-        tableTitle: "2D / 3D Number Table",
+        tableTitle: "Saved History Table (2D / 3D)",
         tableHint: "Tap any row in the table to load that number into your Telegram / Viber summary.",
         fltAll: "All",
         thType: "Type",
@@ -756,9 +832,9 @@
         thAction: "Delete",
         tgBtnText: "Go to Telegram",
         vbBtnText: "Go to Viber",
-        tgSubmitText: "Review & Send to Telegram",
-        vbSubmitText: "Review & Send to Viber",
-        emptyHistory: "No numbers in the table yet.",
+        tgSubmitText: "Contact on Telegram",
+        vbSubmitText: "Contact on Viber",
+        emptyHistory: "No entries saved yet.",
         errAccount: "Please enter both your name and phone number.",
         err2D: "Please enter a valid 2-digit 2D number.",
         err3D: "Please enter a valid 3-digit 3D number.",
@@ -772,8 +848,7 @@
     let currentLang = localStorage.getItem("shadow_2d3d_lang") || "my";
     let currentMode = "2D";
     let tableFilter = "ALL";
-    let dropped2D = "";
-    let dropped3D = "";
+    let current3DRange = 0; // 0..9 (000-099 ... 900-999)
     let isOwnerUnlocked = false;
 
     function t(key) {
@@ -892,37 +967,106 @@
       renderAll();
     }
 
-    function randomDigits(len) {
-      const max = Math.pow(10, len);
-      const n = Math.floor(Math.random() * max);
-      return String(n).padStart(len, "0");
-    }
-
-    function dropNumber(mode) {
-      if (mode === "2D") {
-        dropped2D = randomDigits(2);
-        document.getElementById("numInput").value = dropped2D;
-        document.getElementById("droppedValue").textContent = dropped2D;
-      } else {
-        dropped3D = randomDigits(3);
-        document.getElementById("numInput").value = dropped3D;
-        document.getElementById("droppedValue").textContent = dropped3D;
+    /* Build 2D 00-99 Grid */
+    function build2DGrid() {
+      const container = document.getElementById("grid2DContainer");
+      const currentVal = (document.getElementById("numInput").value || "").trim();
+      let html = "";
+      for (let i = 0; i < 100; i++) {
+        const num = String(i).padStart(2, "0");
+        const isSel = currentMode === "2D" && currentVal === num;
+        html += `<button type="button" class="cell-num ${isSel ? "selected" : ""}" onclick="pickGridNumber('2D', '${num}')">${num}</button>`;
       }
-      updateLiveSendPreview();
+      container.innerHTML = html;
     }
 
-    function selectAndDrop(mode) {
+    /* Build 3D Range Select & 100-number Grid */
+    function init3DRangeSelect() {
+      const sel = document.getElementById("range3DSelect");
+      let opts = "";
+      for (let g = 0; g < 10; g++) {
+        const start = String(g * 100).padStart(3, "0");
+        const end = String(g * 100 + 99).padStart(3, "0");
+        opts += `<option value="${g}">${start} – ${end}</option>`;
+      }
+      sel.innerHTML = opts;
+      sel.value = String(current3DRange);
+    }
+
+    function build3DGrid() {
+      const container = document.getElementById("grid3DContainer");
+      const currentVal = (document.getElementById("numInput").value || "").trim();
+      const base = current3DRange * 100;
+      let html = "";
+      for (let i = 0; i < 100; i++) {
+        const num = String(base + i).padStart(3, "0");
+        const isSel = currentMode === "3D" && currentVal === num;
+        html += `<button type="button" class="cell-num ${isSel ? "selected" : ""}" onclick="pickGridNumber('3D', '${num}')">${num}</button>`;
+      }
+      container.innerHTML = html;
+      document.getElementById("range3DSelect").value = String(current3DRange);
+      document.getElementById("prev3DBtn").disabled = current3DRange <= 0;
+      document.getElementById("next3DBtn").disabled = current3DRange >= 9;
+    }
+
+    function change3DRange(idx) {
+      current3DRange = Math.max(0, Math.min(9, idx));
+      build3DGrid();
+    }
+
+    function step3DRange(delta) {
+      change3DRange(current3DRange + delta);
+    }
+
+    function pickGridNumber(mode, num) {
+      currentMode = mode;
+      document.getElementById("tab2D").classList.toggle("active", mode === "2D");
+      document.getElementById("tab3D").classList.toggle("active", mode === "3D");
+      document.getElementById("numInput").maxLength = mode === "2D" ? 2 : 3;
+      document.getElementById("numInput").value = num;
+
+      const entryCard = document.getElementById("entrySectionCard");
+      entryCard.classList.remove("hidden");
+      applyTexts();
+      if (mode === "2D") build2DGrid();
+      else build3DGrid();
+      updateLiveSendPreview();
+      entryCard.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function syncSelectedCell() {
+      if (currentMode === "2D") build2DGrid();
+      else build3DGrid();
+    }
+
+    function selectMode(mode) {
       currentMode = mode;
       document.getElementById("tab2D").classList.toggle("active", mode === "2D");
       document.getElementById("tab3D").classList.toggle("active", mode === "3D");
 
+      const grid2DSection = document.getElementById("grid2DSection");
+      const grid3DSection = document.getElementById("grid3DSection");
+      const entryCard = document.getElementById("entrySectionCard");
       const input = document.getElementById("numInput");
-      input.maxLength = mode === "2D" ? 2 : 3;
-      input.placeholder = "";
+
+      entryCard.classList.add("hidden");
+      input.value = "";
+
+      if (mode === "2D") {
+        input.maxLength = 2;
+        grid2DSection.classList.remove("hidden");
+        grid3DSection.classList.add("hidden");
+        build2DGrid();
+      } else {
+        input.maxLength = 3;
+        grid2DSection.classList.add("hidden");
+        grid3DSection.classList.remove("hidden");
+        build3DGrid();
+      }
 
       applyTexts();
-      dropNumber(mode);
       renderScheduleDisplay();
+      updateLiveSendPreview();
     }
 
     function renderScheduleDisplay() {
@@ -976,12 +1120,18 @@
       currentMode = type;
       document.getElementById("tab2D").classList.toggle("active", type === "2D");
       document.getElementById("tab3D").classList.toggle("active", type === "3D");
-      const input = document.getElementById("numInput");
-      input.maxLength = type === "2D" ? 2 : 3;
-      input.value = number;
+      document.getElementById("numInput").maxLength = type === "2D" ? 2 : 3;
+      document.getElementById("numInput").value = number;
       document.getElementById("dateInput").value = date;
-      if (type === "2D") dropped2D = number;
-      else dropped3D = number;
+      document.getElementById("grid2DSection").classList.toggle("hidden", type !== "2D");
+      document.getElementById("grid3DSection").classList.toggle("hidden", type !== "3D");
+      if (type === "3D") {
+        current3DRange = Math.floor(Number(number) / 100) || 0;
+        build3DGrid();
+      } else {
+        build2DGrid();
+      }
+      document.getElementById("entrySectionCard").classList.remove("hidden");
       applyTexts();
       renderScheduleDisplay();
       updateLiveSendPreview();
@@ -1063,9 +1213,10 @@
       document.getElementById("latestTitle").textContent = t("latestTitle");
       document.getElementById("tab2D").textContent = t("tab2D");
       document.getElementById("tab3D").textContent = t("tab3D");
-      document.getElementById("droppedLabel").textContent = currentMode === "2D" ? t("dropped2D") : t("dropped3D");
-      document.getElementById("droppedValue").textContent = currentMode === "2D" ? (dropped2D || "--") : (dropped3D || "---");
-      document.getElementById("redropBtn").textContent = t("redropBtn");
+      document.getElementById("grid2DFooter").textContent = t("grid2DFooter");
+      document.getElementById("grid3DFooter").textContent = t("grid3DFooter");
+      document.getElementById("prev3DBtn").textContent = t("prev3DBtn");
+      document.getElementById("next3DBtn").textContent = t("next3DBtn");
       document.getElementById("entryCardTitle").textContent = currentMode === "2D" ? t("entry2DTitle") : t("entry3DTitle");
       document.getElementById("lblNumber").textContent = currentMode === "2D" ? t("lbl2DNum") : t("lbl3DNum");
       document.getElementById("lblDate").textContent = t("lblDate");
@@ -1146,13 +1297,16 @@
       document.getElementById("latest3D").textContent = latest3D ? latest3D.number : "---";
       document.getElementById("latest3DDate").textContent = latest3D ? latest3D.date : "-";
 
+      build2DGrid();
+      build3DGrid();
       updateDirectLinks(latest2D, latest3D);
       renderTable();
     }
 
     document.getElementById("dateInput").value = new Date().toISOString().slice(0, 10);
+    init3DRangeSelect();
     setLang(currentLang);
-    selectAndDrop("2D");
+    selectMode("2D");
   </script>
 </body>
 </html>
