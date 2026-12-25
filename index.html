@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SHADOW 2D / 3D LIVE</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --card: #131822;
+      --card-2: #19202e;
+      --text: #eef2f7;
+      --muted: #9aa6b8;
+      --silver: #cfd8e3;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --danger: #ef4444;
+      --border: rgba(255, 255, 255, 0.09);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Myanmar", sans-serif;
+      background: radial-gradient(circle at top, #172030 0%, var(--bg) 60%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    .app {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: linear-gradient(145deg, #1a2232, #10151f);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+    }
+
+    .brand {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      background: linear-gradient(90deg, #ffffff, var(--silver), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    button, select, input {
+      font-family: inherit;
+      font-size: 0.95rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      outline: none;
+    }
+
+    button {
+      cursor: pointer;
+      padding: 9px 14px;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--card-2);
+      transition: 0.15s ease;
+    }
+    button:hover { filter: brightness(1.12); }
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      border: none;
+      color: #fff;
+    }
+    .btn-success {
+      background: linear-gradient(135deg, #16a34a, #059669);
+      border: none;
+      color: #fff;
+    }
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.16);
+      border-color: rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+    }
+
+    select, input {
+      background: #0d1118;
+      color: var(--text);
+      padding: 10px 12px;
+      width: 100%;
+    }
+    select.lang-select { width: auto; padding: 8px 10px; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 600px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #0ea5e9, #3b82f6);
+      color: #fff;
+      border: none;
+    }
+
+    .number-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+    }
+    .number-label { font-size: 0.85rem; color: var(--muted); }
+    .number-value {
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: var(--accent);
+      margin: 4px 0;
+      letter-spacing: 2px;
+    }
+    .number-date { font-size: 0.85rem; color: var(--silver); }
+
+    .contact-bar {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .contact-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 12px;
+      border-radius: 12px;
+      color: #fff;
+    }
+    .tg-btn { background: linear-gradient(135deg, #0088cc, #005f8e); }
+    .vb-btn { background: linear-gradient(135deg, #7360f2, #5441d6); }
+
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .history-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+    }
+    .badge {
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent);
+      margin-right: 6px;
+    }
+    .muted { color: var(--muted); font-size: 0.85rem; }
+    .hidden { display: none; }
+    .user-pill {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- TOP BAR -->
+    <div class="topbar">
+      <div class="brand">SHADOW 2D / 3D</div>
+      <div class="top-actions">
+        <span id="userPill" class="user-pill hidden"></span>
+        <select id="langSelect" class="lang-select" onchange="setLang(this.value)">
+          <option value="my">မြန်မာ</option>
+          <option value="en">English</option>
+        </select>
+        <button id="logoutBtn" class="btn-danger hidden" onclick="logoutAccount()"></button>
+      </div>
+    </div>
+
+    <!-- ACCOUNT REGISTER / LOGIN VIEW -->
+    <div id="authCard" class="card">
+      <div class="card-title">
+        <span id="authTitle"></span>
+      </div>
+      <p id="authDesc" class="muted" style="margin-bottom: 12px;"></p>
+      <div class="grid-2">
+        <div>
+          <label id="lblName" for="accName"></label>
+          <input id="accName" type="text" placeholder="Kyaw Zin Soe / ကျော်ဇင်စိုး" />
+        </div>
+        <div>
+          <label id="lblPhone" for="accPhone"></label>
+          <input id="accPhone" type="tel" placeholder="09xxxxxxxxx" />
+        </div>
+      </div>
+      <div style="margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap;">
+        <button id="createAccBtn" class="btn-primary" onclick="createAccount()"></button>
+      </div>
+    </div>
+
+    <!-- MAIN 2D / 3D DASHBOARD -->
+    <div id="mainDashboard" class="hidden">
+      <!-- Latest 2D & 3D Display -->
+      <div class="card">
+        <div class="card-title">
+          <span id="latestTitle"></span>
+        </div>
+        <div class="grid-2">
+          <div class="number-box">
+            <div class="number-label">2D</div>
+            <div id="latest2D" class="number-value">--</div>
+            <div id="latest2DDate" class="number-date">-</div>
+          </div>
+          <div class="number-box">
+            <div class="number-label">3D</div>
+            <div id="latest3D" class="number-value">---</div>
+            <div id="latest3DDate" class="number-date">-</div>
+          </div>
+        </div>
+
+        <!-- Direct Telegram & Viber Buttons -->
+        <div class="contact-bar">
+          <a id="tgLinkBtn" class="contact-link tg-btn" href="https://t.me/Xghksj" target="_blank" rel="noopener">
+            <span>✈️</span>
+            <span id="tgBtnText"></span>
+          </a>
+          <a id="vbLinkBtn" class="contact-link vb-btn" href="viber://chat?number=%2B959694300545" target="_blank" rel="noopener">
+            <span>📞</span>
+            <span id="vbBtnText"></span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Mode Switcher (2D / 3D) -->
+      <div class="tabs">
+        <button id="tab2D" class="tab-btn active" onclick="switchMode('2D')"></button>
+        <button id="tab3D" class="tab-btn" onclick="switchMode('3D')"></button>
+      </div>
+
+      <!-- Submit 2D / 3D Number with Date -->
+      <div class="card">
+        <div class="card-title">
+          <span id="entryCardTitle"></span>
+        </div>
+        <div class="grid-2">
+          <div>
+            <label id="lblNumber" for="numInput"></label>
+            <input id="numInput" type="text" maxlength="3" inputmode="numeric" placeholder="00 - 99 / 000 - 999" />
+          </div>
+          <div>
+            <label id="lblDate" for="dateInput"></label>
+            <input id="dateInput" type="date" />
+          </div>
+        </div>
+        <div style="margin-top: 12px; display: flex; gap: 10px; flex-wrap: wrap;">
+          <button id="saveNumBtn" class="btn-success" onclick="saveNumberEntry()"></button>
+        </div>
+      </div>
+
+      <!-- Saved History -->
+      <div class="card">
+        <div class="card-title">
+          <span id="historyTitle"></span>
+        </div>
+        <div id="historyList" class="history-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const TELEGRAM_USERNAME = "Xghksj";
+    const VIBER_PHONE_INTL = "+959694300545";
+
+    const i18n = {
+      my: {
+        authTitle: "အကောင့်ဖွင့်ရန် / ဝင်ရန်",
+        authDesc: "နာမည်နှင့် ဖုန်းနံပါတ်ထည့်ပြီး အကောင့်တန်းဖွင့်နိုင်ပါသည်။",
+        lblName: "နာမည် (Name)",
+        lblPhone: "ဖုန်းနံပါတ် (Phone Number)",
+        createAccBtn: "အကောင့်ဖွင့်မည်",
+        logoutBtn: "ထွက်မည်",
+        latestTitle: "နောက်ဆုံးရ 2D / 3D ဂဏန်းများ",
+        tab2D: "2D ဂဏန်းတင်ရန်",
+        tab3D: "3D ဂဏန်းတင်ရန်",
+        entry2DTitle: "2D ဂဏန်းနှင့် ရက်စွဲ ထည့်ရန်",
+        entry3DTitle: "3D ဂဏန်းနှင့် ရက်စွဲ ထည့်ရန်",
+        lbl2DNum: "2D ဂဏန်း (၂ လုံး)",
+        lbl3DNum: "3D ဂဏန်း (၃ လုံး)",
+        lblDate: "ရက်စွဲ (Date)",
+        saveNumBtn: "သိမ်းမည်",
+        historyTitle: "မှတ်တမ်းစာရင်း (2D / 3D)",
+        tgBtnText: "Telegram သို့ သွားမည်",
+        vbBtnText: "Viber သို့ သွားမည်",
+        emptyHistory: "မှတ်တမ်း မရှိသေးပါ။",
+        errAccount: "နာမည်နှင့် ဖုန်းနံပါတ် မှန်ကန်စွာ ထည့်ပါ။",
+        err2D: "2D ဂဏန်းကို ဂဏန်း ၂ လုံး (ဥပမာ 25) ထည့်ပါ။",
+        err3D: "3D ဂဏန်းကို ဂဏန်း ၃ လုံး (ဥပမာ 512) ထည့်ပါ။",
+        errDate: "ရက်စွဲ ရွေးချယ်ပါ။"
+      },
+      en: {
+        authTitle: "Create / Sign In Account",
+        authDesc: "Enter your name and phone number to access your account immediately.",
+        lblName: "Name",
+        lblPhone: "Phone Number",
+        createAccBtn: "Create Account",
+        logoutBtn: "Logout",
+        latestTitle: "Latest 2D / 3D Numbers",
+        tab2D: "2D Number Entry",
+        tab3D: "3D Number Entry",
+        entry2DTitle: "Add 2D Number & Date",
+        entry3DTitle: "Add 3D Number & Date",
+        lbl2DNum: "2D Number (2 digits)",
+        lbl3DNum: "3D Number (3 digits)",
+        lblDate: "Date",
+        saveNumBtn: "Save Entry",
+        historyTitle: "Saved History (2D / 3D)",
+        tgBtnText: "Open Telegram",
+        vbBtnText: "Open Viber",
+        emptyHistory: "No entries saved yet.",
+        errAccount: "Please enter both your name and phone number.",
+        err2D: "Please enter a valid 2-digit 2D number (e.g. 25).",
+        err3D: "Please enter a valid 3-digit 3D number (e.g. 512).",
+        errDate: "Please select a date."
+      }
+    };
+
+    let currentLang = localStorage.getItem("shadow_2d3d_lang") || "my";
+    let currentMode = "2D";
+
+    function t(key) {
+      return (i18n[currentLang] && i18n[currentLang][key]) || i18n.my[key] || key;
+    }
+
+    function setLang(lang) {
+      currentLang = lang;
+      localStorage.setItem("shadow_2d3d_lang", lang);
+      document.getElementById("langSelect").value = lang;
+      applyTexts();
+      renderAll();
+    }
+
+    function getAccount() {
+      try {
+        return JSON.parse(localStorage.getItem("shadow_2d3d_account") || "null");
+      } catch {
+        return null;
+      }
+    }
+
+    function getEntries() {
+      try {
+        return JSON.parse(localStorage.getItem("shadow_2d3d_entries") || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function saveEntries(list) {
+      localStorage.setItem("shadow_2d3d_entries", JSON.stringify(list));
+    }
+
+    function createAccount() {
+      const name = document.getElementById("accName").value.trim();
+      const phone = document.getElementById("accPhone").value.trim();
+      if (!name || phone.length < 6) {
+        alert(t("errAccount"));
+        return;
+      }
+      const acc = { name, phone, createdAt: new Date().toISOString() };
+      localStorage.setItem("shadow_2d3d_account", JSON.stringify(acc));
+      renderAll();
+    }
+
+    function logoutAccount() {
+      localStorage.removeItem("shadow_2d3d_account");
+      renderAll();
+    }
+
+    function switchMode(mode) {
+      currentMode = mode;
+      document.getElementById("tab2D").classList.toggle("active", mode === "2D");
+      document.getElementById("tab3D").classList.toggle("active", mode === "3D");
+      const input = document.getElementById("numInput");
+      input.value = "";
+      input.maxLength = mode === "2D" ? 2 : 3;
+      input.placeholder = mode === "2D" ? "00 - 99" : "000 - 999";
+      applyTexts();
+    }
+
+    function saveNumberEntry() {
+      const rawNum = document.getElementById("numInput").value.trim();
+      const dateVal = document.getElementById("dateInput").value;
+      if (!dateVal) {
+        alert(t("errDate"));
+        return;
+      }
+      if (currentMode === "2D") {
+        if (!/^\d{2}$/.test(rawNum)) {
+          alert(t("err2D"));
+          return;
+        }
+      } else {
+        if (!/^\d{3}$/.test(rawNum)) {
+          alert(t("err3D"));
+          return;
+        }
+      }
+
+      const acc = getAccount();
+      const entries = getEntries();
+      entries.unshift({
+        id: Date.now(),
+        type: currentMode,
+        number: rawNum,
+        date: dateVal,
+        by: acc ? acc.name : ""
+      });
+      saveEntries(entries);
+      document.getElementById("numInput").value = "";
+      renderAll();
+    }
+
+    function deleteEntry(id) {
+      const entries = getEntries().filter(item => item.id !== id);
+      saveEntries(entries);
+      renderAll();
+    }
+
+    function updateDirectLinks(latest2D, latest3D) {
+      const acc = getAccount();
+      const info2D = latest2D ? `2D: ${latest2D.number} (${latest2D.date})` : "2D: --";
+      const info3D = latest3D ? `3D: ${latest3D.number} (${latest3D.date})` : "3D: ---";
+      const who = acc ? ` | ${acc.name} (${acc.phone})` : "";
+      const msg = encodeURIComponent(`${info2D} | ${info3D}${who}`);
+
+      document.getElementById("tgLinkBtn").href =
+        `https://t.me/${encodeURIComponent(TELEGRAM_USERNAME)}?text=${msg}`;
+
+      const cleanViber = VIBER_PHONE_INTL.replace(/[^+\d]/g, "");
+      document.getElementById("vbLinkBtn").href =
+        `viber://chat?number=${encodeURIComponent(cleanViber)}`;
+    }
+
+    function applyTexts() {
+      document.getElementById("authTitle").textContent = t("authTitle");
+      document.getElementById("authDesc").textContent = t("authDesc");
+      document.getElementById("lblName").textContent = t("lblName");
+      document.getElementById("lblPhone").textContent = t("lblPhone");
+      document.getElementById("createAccBtn").textContent = t("createAccBtn");
+      document.getElementById("logoutBtn").textContent = t("logoutBtn");
+      document.getElementById("latestTitle").textContent = t("latestTitle");
+      document.getElementById("tab2D").textContent = t("tab2D");
+      document.getElementById("tab3D").textContent = t("tab3D");
+      document.getElementById("entryCardTitle").textContent =
+        currentMode === "2D" ? t("entry2DTitle") : t("entry3DTitle");
+      document.getElementById("lblNumber").textContent =
+        currentMode === "2D" ? t("lbl2DNum") : t("lbl3DNum");
+      document.getElementById("lblDate").textContent = t("lblDate");
+      document.getElementById("saveNumBtn").textContent = t("saveNumBtn");
+      document.getElementById("historyTitle").textContent = t("historyTitle");
+      document.getElementById("tgBtnText").textContent = t("tgBtnText");
+      document.getElementById("vbBtnText").textContent = t("vbBtnText");
+    }
+
+    function renderAll() {
+      const acc = getAccount();
+      const authCard = document.getElementById("authCard");
+      const mainDash = document.getElementById("mainDashboard");
+      const pill = document.getElementById("userPill");
+      const logoutBtn = document.getElementById("logoutBtn");
+
+      if (!acc) {
+        authCard.classList.remove("hidden");
+        mainDash.classList.add("hidden");
+        pill.classList.add("hidden");
+        logoutBtn.classList.add("hidden");
+        updateDirectLinks(null, null);
+        return;
+      }
+
+      authCard.classList.add("hidden");
+      mainDash.classList.remove("hidden");
+      pill.classList.remove("hidden");
+      logoutBtn.classList.remove("hidden");
+      pill.textContent = `${acc.name} • ${acc.phone}`;
+
+      const entries = getEntries();
+      const latest2D = entries.find(e => e.type === "2D") || null;
+      const latest3D = entries.find(e => e.type === "3D") || null;
+
+      document.getElementById("latest2D").textContent = latest2D ? latest2D.number : "--";
+      document.getElementById("latest2DDate").textContent = latest2D ? latest2D.date : "-";
+      document.getElementById("latest3D").textContent = latest3D ? latest3D.number : "---";
+      document.getElementById("latest3DDate").textContent = latest3D ? latest3D.date : "-";
+
+      updateDirectLinks(latest2D, latest3D);
+
+      const listEl = document.getElementById("historyList");
+      if (!entries.length) {
+        listEl.innerHTML = `<div class="muted">${t("emptyHistory")}</div>`;
+        return;
+      }
+
+      listEl.innerHTML = entries.map(item => `
+        <div class="history-item">
+          <div>
+            <span class="badge">${item.type}</span>
+            <strong style="font-size:1.05rem;">${item.number}</strong>
+            <span class="muted" style="margin-left:8px;">📅 ${item.date}</span>
+          </div>
+          <button class="btn-danger" style="padding:5px 10px; font-size:0.8rem;" onclick="deleteEntry(${item.id})">✕</button>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("dateInput").value = new Date().toISOString().slice(0, 10);
+    setLang(currentLang);
+    switchMode("2D");
+  </script>
+</body>
+</html>
