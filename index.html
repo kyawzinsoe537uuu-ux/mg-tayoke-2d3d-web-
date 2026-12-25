@@ -102,6 +102,24 @@
       -webkit-text-fill-color: transparent;
     }
 
+    .net-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #6ee7b7;
+    }
+    .net-badge.offline {
+      background: rgba(212, 175, 55, 0.16);
+      border-color: rgba(212, 175, 55, 0.45);
+      color: #f5d77f;
+    }
+
     .top-actions {
       display: flex;
       flex-wrap: wrap;
@@ -137,6 +155,12 @@
       background: linear-gradient(135deg, #10b981, #059669);
       border: none;
       color: #fff;
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, #d4af37, #a8831f);
+      border: none;
+      color: #090d16;
+      font-weight: 800;
     }
     .btn-owner {
       background: linear-gradient(135deg, #2b3242, #181e29);
@@ -180,6 +204,51 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+    }
+
+    .auth-switch {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .auth-tab {
+      padding: 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      border-radius: 10px;
+      background: #0c111a;
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .auth-tab.active {
+      background: linear-gradient(135deg, #d4af37, #a8831f);
+      color: #090d16;
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .saved-accounts-box {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .saved-acc-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .saved-acc-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: #0d131e;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      color: #f5d77f;
+      font-size: 0.84rem;
+      font-weight: 600;
     }
 
     /* LIVE CLOCK BAR */
@@ -286,6 +355,26 @@
       box-shadow: 0 6px 18px rgba(212, 175, 55, 0.28);
     }
 
+    .quick-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+    .quick-chip {
+      padding: 6px 11px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      border-radius: 999px;
+      background: #121926;
+      color: var(--silver);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+    }
+    .quick-chip:hover {
+      border-color: var(--gold);
+      color: #f5d77f;
+    }
+
     .grid-num-wrap {
       background: #090c12;
       border: 1px solid rgba(207, 216, 227, 0.18);
@@ -369,6 +458,24 @@
       transform: none;
     }
 
+    .r-box {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .r-chip {
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 0.86rem;
+      background: #141d2e;
+      color: #f5d77f;
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      cursor: pointer;
+    }
+
     .preview-box {
       background: #0a0e16;
       border: 1px dashed rgba(212, 175, 55, 0.35);
@@ -381,7 +488,6 @@
       line-height: 1.5;
     }
 
-    /* OFFICIAL TELEGRAM BLUE & VIBER PURPLE */
     .contact-bar {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -481,6 +587,15 @@
       color: #ffffff;
     }
 
+    .backup-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
     .muted { color: var(--muted); font-size: 0.85rem; }
     .hidden { display: none; }
     .user-pill {
@@ -502,7 +617,10 @@
           <span class="logo-sep">/</span>
           <span class="logo-badge-3d">3D</span>
         </div>
-        <div class="brand">မောင်တရုတ် 2D 3D</div>
+        <div>
+          <div class="brand">မောင်တရုတ် 2D 3D</div>
+        </div>
+        <span id="netBadge" class="net-badge">ONLINE</span>
       </div>
       <div class="top-actions">
         <span id="userPill" class="user-pill hidden"></span>
@@ -568,28 +686,53 @@
       </div>
     </div>
 
-    <!-- ACCOUNT REGISTER / LOGIN VIEW -->
+    <!-- ACCOUNT REGISTER / EXISTING LOGIN VIEW -->
     <div id="authCard" class="card">
-      <div class="card-title"><span id="authTitle"></span></div>
-      <p id="authDesc" class="muted" style="margin-bottom: 12px;"></p>
-      <div class="grid-2">
-        <div>
-          <label id="lblName" for="accName"></label>
-          <input id="accName" type="text" placeholder="" autocomplete="off" />
+      <div class="auth-switch">
+        <button type="button" id="authTabRegister" class="auth-tab active" onclick="setAuthTab('register')"></button>
+        <button type="button" id="authTabLogin" class="auth-tab" onclick="setAuthTab('login')"></button>
+      </div>
+
+      <div id="registerPanel">
+        <div class="card-title"><span id="authTitle"></span></div>
+        <p id="authDesc" class="muted" style="margin-bottom: 12px;"></p>
+        <div class="grid-2">
+          <div>
+            <label id="lblName" for="accName"></label>
+            <input id="accName" type="text" placeholder="" autocomplete="off" />
+          </div>
+          <div>
+            <label id="lblPhone" for="accPhone"></label>
+            <input id="accPhone" type="tel" placeholder="" autocomplete="off" />
+          </div>
         </div>
-        <div>
-          <label id="lblPhone" for="accPhone"></label>
-          <input id="accPhone" type="tel" placeholder="" autocomplete="off" />
+        <div style="margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap;">
+          <button id="createAccBtn" class="btn-primary" onclick="createAccount()"></button>
         </div>
       </div>
-      <div style="margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap;">
-        <button id="createAccBtn" class="btn-primary" onclick="createAccount()"></button>
+
+      <div id="loginPanel" class="hidden">
+        <div class="card-title"><span id="loginTitle"></span></div>
+        <p id="loginDesc" class="muted" style="margin-bottom: 12px;"></p>
+        <div class="grid-2">
+          <div>
+            <label id="lblLoginIdentifier" for="loginIdentifier"></label>
+            <input id="loginIdentifier" type="text" placeholder="09xxxxxxxxx / Name" autocomplete="off" />
+          </div>
+          <div style="display:flex; align-items:flex-end; gap:8px;">
+            <button id="loginSubmitBtn" class="btn-success" style="width:100%;" onclick="loginExistingAccount()"></button>
+          </div>
+        </div>
+      </div>
+
+      <div id="savedAccountsBox" class="saved-accounts-box hidden">
+        <div id="savedAccountsLabel" class="muted"></div>
+        <div id="savedAccountsList" class="saved-acc-list"></div>
       </div>
     </div>
 
     <!-- MAIN 2D / 3D DASHBOARD -->
     <div id="mainDashboard" class="hidden">
-      <!-- Live Clock, Schedule & Quick Contact Card -->
       <div class="card">
         <div class="live-bar">
           <div class="live-status-wrap">
@@ -613,6 +756,10 @@
         </div>
 
         <div id="sendPreview" class="preview-box"></div>
+
+        <div style="margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px;">
+          <button type="button" id="copySummaryBtn" class="btn-gold" onclick="copySummaryText()"></button>
+        </div>
 
         <div class="contact-bar">
           <a id="tgLinkBtn" class="contact-link tg-btn" href="https://t.me/Xghksj" target="_blank" rel="noopener">
@@ -640,6 +787,10 @@
       <!-- 2D NUMBER TABLE (00 - 99) -->
       <div id="grid2DSection" class="grid-num-wrap">
         <div class="grid-num-header">2D NUMBER TABLE</div>
+        <div class="quick-strip">
+          <button type="button" class="quick-chip" onclick="pickRandom2D()">🎲 ကျပန်း ၁ လုံး</button>
+          <button type="button" class="quick-chip" onclick="pickRandomApu()">✨ အပူးကျပန်း</button>
+        </div>
         <div id="grid2DContainer" class="grid-10"></div>
         <div id="grid2DFooter" class="grid-num-footer">စုစုပေါင်း 100 လုံး (00–99)</div>
       </div>
@@ -648,6 +799,9 @@
       <div id="grid3DSection" class="grid-num-wrap hidden">
         <div class="grid-num-header">3D NUMBER TABLE</div>
         <div class="grid-num-sub">000 – 999</div>
+        <div class="quick-strip">
+          <button type="button" class="quick-chip" onclick="pickRandom3D()">🎲 ကျပန်း ၃ လုံး</button>
+        </div>
         <div class="range-select-wrap">
           <select id="range3DSelect" onchange="change3DRange(Number(this.value))"></select>
         </div>
@@ -665,7 +819,7 @@
         <div class="grid-2">
           <div>
             <label id="lblNumber" for="numInput"></label>
-            <input id="numInput" type="text" maxlength="2" inputmode="numeric" placeholder="" oninput="syncSelectedCell(); updateLiveSendPreview();" />
+            <input id="numInput" type="text" maxlength="2" inputmode="numeric" placeholder="" oninput="onNumberInputChange()" />
           </div>
           <div>
             <label id="lblDate" for="dateInput"></label>
@@ -673,8 +827,11 @@
           </div>
         </div>
 
+        <div id="perm3DBox" class="r-box hidden"></div>
+
         <div style="margin-top: 12px; display: flex; gap: 10px; flex-wrap: wrap;">
           <button id="saveNumBtn" class="btn-success" onclick="saveNumberEntry()"></button>
+          <button type="button" id="saveAllPermBtn" class="btn-gold hidden" onclick="saveAllPermutations()"></button>
         </div>
 
         <div class="contact-bar" style="margin-top: 14px;">
@@ -694,7 +851,7 @@
         </div>
       </div>
 
-      <!-- SAVED 2D & 3D HISTORY TABLE -->
+      <!-- SAVED 2D & 3D HISTORY TABLE + OFFLINE BACKUP -->
       <div class="card">
         <div class="card-title">
           <span id="tableTitle"></span>
@@ -719,6 +876,12 @@
             </thead>
             <tbody id="numberTableBody"></tbody>
           </table>
+        </div>
+
+        <div class="backup-row">
+          <button type="button" id="exportBtn" onclick="exportOfflineBackup()">⬇ Backup (.json)</button>
+          <button type="button" id="importBtn" onclick="document.getElementById('importFileInput').click()">⬆ Restore (.json)</button>
+          <input type="file" id="importFileInput" accept="application/json" class="hidden" onchange="importOfflineBackup(event)" />
         </div>
       </div>
     </div>
@@ -754,8 +917,15 @@
         saveOwnerSettingsBtn: "အချိန်များ သိမ်းမည်",
         dispResultTimeLabel: "ဂဏန်းထွက်ချိန် (Result Time)",
         dispCutoffTimeLabel: "တင်ရန်နောက်ဆုံးချိန် (Cutoff Time)",
-        authTitle: "အကောင့်ဖွင့်ရန် / ဝင်ရန်",
+        authTabRegister: "အကောင့်ဖွင့်ရန်",
+        authTabLogin: "Login ဝင်ရန်",
+        authTitle: "အကောင့်အသစ် ဖွင့်ရန်",
         authDesc: "နာမည်နှင့် ဖုန်းနံပါတ်ထည့်ပြီး အကောင့်တန်းဖွင့်နိုင်ပါသည်။",
+        loginTitle: "ရှိပြီးသား အကောင့်ဖြင့် Login ဝင်ရန်",
+        loginDesc: "အရင်ဖွင့်ထားတဲ့ ဖုန်းနံပါတ် (သို့) နာမည်ကို ထည့်ပြီး Login ဝင်ပါ။",
+        lblLoginIdentifier: "ဖုန်းနံပါတ် သို့မဟုတ် နာမည်",
+        loginSubmitBtn: "Login ဝင်မည်",
+        savedAccountsLabel: "သိမ်းထားသော အကောင့်များ (နှိပ်ပြီး ချက်ချင်းဝင်နိုင်သည်):",
         lblName: "နာမည် (Name)",
         lblPhone: "ဖုန်းနံပါတ် (Phone Number)",
         createAccBtn: "အကောင့်ဖွင့်မည်",
@@ -772,6 +942,9 @@
         lbl3DNum: "3D ဂဏန်း (၃ လုံး)",
         lblDate: "ရက်စွဲ (Date)",
         saveNumBtn: "ဇယားထဲ သိမ်းမည်",
+        saveAllPermBtn: "R အကွက်အားလုံး သိမ်းမည်",
+        copySummaryBtn: "📋 စာသား ကူးယူမည်",
+        copiedToast: "စာသားကို ကူးယူပြီးပါပြီ။",
         tableTitle: "မှတ်တမ်းဇယား (2D / 3D)",
         tableHint: "ဇယားထဲက ဂဏန်းတစ်ခုခုကို နှိပ်ရင် ပို့မည့်အချက်အလက်ထဲ အလိုအလျောက် ထည့်ပေးပါမည်။",
         fltAll: "အားလုံး",
@@ -786,6 +959,7 @@
         vbSubmitText: "Viber ဆက်သွယ်ရန်",
         emptyHistory: "မှတ်တမ်း မရှိသေးပါ။",
         errAccount: "နာမည်နှင့် ဖုန်းနံပါတ် မှန်ကန်စွာ ထည့်ပါ။",
+        errLoginNotFound: "ထည့်သွင်းထားသော ဖုန်းနံပါတ်/နာမည်ဖြင့် အကောင့်မတွေ့ပါ။",
         err2D: "2D ဂဏန်းကို ဂဏန်း ၂ လုံး ထည့်ပါ။",
         err3D: "3D ဂဏန်းကို ဂဏန်း ၃ လုံး ထည့်ပါ။",
         errDate: "ရက်စွဲ ရွေးချယ်ပါ။",
@@ -795,7 +969,9 @@
         liveOpen: "LIVE • တင်ရန် ဖွင့်ထားသည်",
         liveClosed: "CLOSED • တင်ရန် အချိန်ပြည့်ပါပြီ",
         leftText: "ကျန်ချိန်:",
-        passedText: "အချိန်ကျော်ပြီးပါပြီ"
+        passedText: "အချိန်ကျော်ပြီးပါပြီ",
+        importedOk: "Backup ဖိုင်ကို အောင်မြင်စွာ ပြန်ထည့်ပြီးပါပြီ။",
+        importedErr: "မှန်ကန်သော Backup JSON ဖိုင် မဟုတ်ပါ။"
       },
       en: {
         ownerToggleBtn: "Owner",
@@ -814,8 +990,15 @@
         saveOwnerSettingsBtn: "Save Schedule",
         dispResultTimeLabel: "Result Time",
         dispCutoffTimeLabel: "Cutoff Time",
-        authTitle: "Create / Sign In Account",
-        authDesc: "Enter your name and phone number to access your account immediately.",
+        authTabRegister: "Create Account",
+        authTabLogin: "Existing Login",
+        authTitle: "Create New Account",
+        authDesc: "Enter your name and phone number to register immediately.",
+        loginTitle: "Login to Existing Account",
+        loginDesc: "Enter your registered phone number or name to sign back in.",
+        lblLoginIdentifier: "Phone Number or Name",
+        loginSubmitBtn: "Login",
+        savedAccountsLabel: "Saved Accounts (Tap to quick login):",
         lblName: "Name",
         lblPhone: "Phone Number",
         createAccBtn: "Create Account",
@@ -832,6 +1015,9 @@
         lbl3DNum: "3D Number (3 digits)",
         lblDate: "Date",
         saveNumBtn: "Save to Table",
+        saveAllPermBtn: "Save All R Permutations",
+        copySummaryBtn: "📋 Copy Summary",
+        copiedToast: "Summary copied to clipboard.",
         tableTitle: "Saved History Table (2D / 3D)",
         tableHint: "Tap any row in the table to load that number into your Telegram / Viber summary.",
         fltAll: "All",
@@ -846,6 +1032,7 @@
         vbSubmitText: "Contact on Viber",
         emptyHistory: "No entries saved yet.",
         errAccount: "Please enter both your name and phone number.",
+        errLoginNotFound: "No existing account matched that phone number or name.",
         err2D: "Please enter a valid 2-digit 2D number.",
         err3D: "Please enter a valid 3-digit 3D number.",
         errDate: "Please select a date.",
@@ -855,7 +1042,9 @@
         liveOpen: "LIVE • OPEN FOR ENTRY",
         liveClosed: "CLOSED • CUTOFF PASSED",
         leftText: "Remaining:",
-        passedText: "Time passed"
+        passedText: "Time passed",
+        importedOk: "Offline backup restored successfully.",
+        importedErr: "Invalid backup JSON file."
       }
     };
 
@@ -864,9 +1053,22 @@
     let tableFilter = "ALL";
     let current3DRange = 0;
     let isOwnerUnlocked = false;
+    let currentAuthTab = "register";
 
     function t(key) {
       return (i18n[currentLang] && i18n[currentLang][key]) || i18n.my[key] || key;
+    }
+
+    function updateNetStatus() {
+      const badge = document.getElementById("netBadge");
+      if (!badge) return;
+      if (navigator.onLine) {
+        badge.textContent = "ONLINE";
+        badge.classList.remove("offline");
+      } else {
+        badge.textContent = "OFFLINE READY";
+        badge.classList.add("offline");
+      }
     }
 
     function getOwnerConfig() {
@@ -880,6 +1082,73 @@
 
     function setOwnerConfig(cfg) {
       localStorage.setItem("shadow_2d3d_owner_cfg", JSON.stringify(cfg));
+    }
+
+    function getSavedAccounts() {
+      try {
+        return JSON.parse(localStorage.getItem("shadow_2d3d_accounts") || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function saveAccountsList(list) {
+      localStorage.setItem("shadow_2d3d_accounts", JSON.stringify(list));
+    }
+
+    function setAuthTab(tab) {
+      currentAuthTab = tab;
+      document.getElementById("authTabRegister").classList.toggle("active", tab === "register");
+      document.getElementById("authTabLogin").classList.toggle("active", tab === "login");
+      document.getElementById("registerPanel").classList.toggle("hidden", tab !== "register");
+      document.getElementById("loginPanel").classList.toggle("hidden", tab !== "login");
+    }
+
+    function renderSavedAccounts() {
+      const box = document.getElementById("savedAccountsBox");
+      const listEl = document.getElementById("savedAccountsList");
+      const accounts = getSavedAccounts();
+
+      if (!accounts.length) {
+        box.classList.add("hidden");
+        listEl.innerHTML = "";
+        return;
+      }
+
+      box.classList.remove("hidden");
+      listEl.innerHTML = accounts.map(acc => `
+        <button type="button" class="saved-acc-chip" onclick="quickLoginAccount('${encodeURIComponent(acc.phone)}')">
+          ${acc.name} • ${acc.phone}
+        </button>
+      `).join("");
+    }
+
+    function quickLoginAccount(encodedPhone) {
+      const phone = decodeURIComponent(encodedPhone);
+      const accounts = getSavedAccounts();
+      const matched = accounts.find(a => a.phone === phone);
+      if (!matched) return;
+      localStorage.setItem("shadow_2d3d_account", JSON.stringify(matched));
+      renderAll();
+    }
+
+    function loginExistingAccount() {
+      const query = (document.getElementById("loginIdentifier").value || "").trim().toLowerCase();
+      if (!query) {
+        alert(t("errLoginNotFound"));
+        return;
+      }
+      const accounts = getSavedAccounts();
+      const matched = accounts.find(
+        a => (a.phone || "").toLowerCase() === query || (a.name || "").toLowerCase() === query
+      );
+      if (!matched) {
+        alert(t("errLoginNotFound"));
+        return;
+      }
+      localStorage.setItem("shadow_2d3d_account", JSON.stringify(matched));
+      document.getElementById("loginIdentifier").value = "";
+      renderAll();
     }
 
     function parseTimeToTodayDate(timeStr) {
@@ -1042,6 +1311,10 @@
         return;
       }
       const acc = { name, phone, createdAt: new Date().toISOString() };
+      const accounts = getSavedAccounts();
+      const filtered = accounts.filter(a => a.phone !== phone);
+      filtered.unshift(acc);
+      saveAccountsList(filtered);
       localStorage.setItem("shadow_2d3d_account", JSON.stringify(acc));
       renderAll();
     }
@@ -1050,6 +1323,7 @@
       localStorage.removeItem("shadow_2d3d_account");
       document.getElementById("accName").value = "";
       document.getElementById("accPhone").value = "";
+      setAuthTab("login");
       renderAll();
     }
 
@@ -1102,6 +1376,98 @@
       change3DRange(current3DRange + delta);
     }
 
+    function pickRandom2D() {
+      const num = String(Math.floor(Math.random() * 100)).padStart(2, "0");
+      pickGridNumber("2D", num);
+    }
+
+    function pickRandomApu() {
+      const d = Math.floor(Math.random() * 10);
+      const num = `${d}${d}`;
+      pickGridNumber("2D", num);
+    }
+
+    function pickRandom3D() {
+      const val = Math.floor(Math.random() * 1000);
+      current3DRange = Math.floor(val / 100);
+      build3DGrid();
+      pickGridNumber("3D", String(val).padStart(3, "0"));
+    }
+
+    function getPermutations3D(str) {
+      if (!/^\d{3}$/.test(str)) return [];
+      const arr = str.split("");
+      const set = new Set();
+      function perm(cur, rem) {
+        if (rem.length === 0) {
+          set.add(cur.join(""));
+          return;
+        }
+        for (let i = 0; i < rem.length; i++) {
+          perm([...cur, rem[i]], [...rem.slice(0, i), ...rem.slice(i + 1)]);
+        }
+      }
+      perm([], arr);
+      return Array.from(set);
+    }
+
+    function renderPermBox() {
+      const box = document.getElementById("perm3DBox");
+      const btnAll = document.getElementById("saveAllPermBtn");
+      const raw = (document.getElementById("numInput").value || "").trim();
+      if (currentMode !== "3D" || !/^\d{3}$/.test(raw)) {
+        box.classList.add("hidden");
+        btnAll.classList.add("hidden");
+        box.innerHTML = "";
+        return;
+      }
+      const perms = getPermutations3D(raw);
+      if (perms.length <= 1) {
+        box.classList.add("hidden");
+        btnAll.classList.add("hidden");
+        return;
+      }
+      box.classList.remove("hidden");
+      btnAll.classList.remove("hidden");
+      box.innerHTML = `<span class="muted">R (${perms.length}):</span> ` + perms.map(p =>
+        `<button type="button" class="r-chip" onclick="selectPermNumber('${p}')">${p}</button>`
+      ).join("");
+    }
+
+    function selectPermNumber(p) {
+      document.getElementById("numInput").value = p;
+      syncSelectedCell();
+      updateLiveSendPreview();
+    }
+
+    function saveAllPermutations() {
+      const raw = (document.getElementById("numInput").value || "").trim();
+      const dateVal = document.getElementById("dateInput").value;
+      if (!dateVal) { alert(t("errDate")); return; }
+      const perms = getPermutations3D(raw);
+      if (!perms.length) { alert(t("err3D")); return; }
+      const acc = getAccount();
+      const entries = getEntries();
+      const nowBase = Date.now();
+      perms.slice().reverse().forEach((num, idx) => {
+        entries.unshift({
+          id: nowBase + idx,
+          type: "3D",
+          number: num,
+          date: dateVal,
+          by: acc ? acc.name : ""
+        });
+      });
+      saveEntries(entries);
+      renderAll();
+    }
+
+    function onNumberInputChange() {
+      syncSelectedCell();
+      renderPermBox();
+      updateLiveSendPreview();
+    }
+
     function pickGridNumber(mode, num) {
       currentMode = mode;
       document.getElementById("tab2D").classList.toggle("active", mode === "2D");
@@ -1114,6 +1480,7 @@
       applyTexts();
       if (mode === "2D") build2DGrid();
       else build3DGrid();
+      renderPermBox();
       updateLiveSendPreview();
       entryCard.scrollIntoView({ behavior: "smooth", block: "center" });
     }
@@ -1148,6 +1515,7 @@
         build3DGrid();
       }
 
+      renderPermBox();
       applyTexts();
       renderScheduleDisplay();
       updateLiveSendPreview();
@@ -1217,6 +1585,7 @@
         build2DGrid();
       }
       document.getElementById("entrySectionCard").classList.remove("hidden");
+      renderPermBox();
       applyTexts();
       renderScheduleDisplay();
       updateLiveSendPreview();
@@ -1243,6 +1612,67 @@
       const userLine = acc ? `${acc.name} (${acc.phone})` : "";
 
       return `${t("previewPrefix")}:\n2D: ${active2D}\n3D: ${active3D}\n${t("dispResultTimeLabel")}: ${activeRes}\n${t("dispCutoffTimeLabel")}: ${activeCut}${userLine ? `\nUser: ${userLine}` : ""}`;
+    }
+
+    function copySummaryText() {
+      const text = document.getElementById("sendPreview").textContent || "";
+      if (!text) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => alert(t("copiedToast"))).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      alert(t("copiedToast"));
+    }
+
+    function exportOfflineBackup() {
+      const payload = {
+        app: "mg_tayoke_2d3d_offline",
+        exportedAt: new Date().toISOString(),
+        account: getAccount(),
+        accounts: getSavedAccounts(),
+        ownerConfig: getOwnerConfig(),
+        entries: getEntries()
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `tayoke-2d3d-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importOfflineBackup(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const data = JSON.parse(e.target.result);
+          if (!data || typeof data !== "object") throw new Error("Invalid");
+          if (Array.isArray(data.entries)) saveEntries(data.entries);
+          if (Array.isArray(data.accounts)) saveAccountsList(data.accounts);
+          if (data.account) localStorage.setItem("shadow_2d3d_account", JSON.stringify(data.account));
+          if (data.ownerConfig) setOwnerConfig({ ...DEFAULT_OWNER_CONFIG, ...data.ownerConfig });
+          alert(t("importedOk"));
+          renderAll();
+        } catch {
+          alert(t("importedErr"));
+        } finally {
+          event.target.value = "";
+        }
+      };
+      reader.readAsText(file);
     }
 
     function updateDirectLinks(latest2D, latest3D) {
@@ -1289,8 +1719,16 @@
       document.getElementById("dispResultTimeLabel").textContent = t("dispResultTimeLabel");
       document.getElementById("dispCutoffTimeLabel").textContent = t("dispCutoffTimeLabel");
 
+      document.getElementById("authTabRegister").textContent = t("authTabRegister");
+      document.getElementById("authTabLogin").textContent = t("authTabLogin");
       document.getElementById("authTitle").textContent = t("authTitle");
       document.getElementById("authDesc").textContent = t("authDesc");
+      document.getElementById("loginTitle").textContent = t("loginTitle");
+      document.getElementById("loginDesc").textContent = t("loginDesc");
+      document.getElementById("lblLoginIdentifier").textContent = t("lblLoginIdentifier");
+      document.getElementById("loginSubmitBtn").textContent = t("loginSubmitBtn");
+      document.getElementById("savedAccountsLabel").textContent = t("savedAccountsLabel");
+
       document.getElementById("lblName").textContent = t("lblName");
       document.getElementById("lblPhone").textContent = t("lblPhone");
       document.getElementById("createAccBtn").textContent = t("createAccBtn");
@@ -1305,6 +1743,8 @@
       document.getElementById("lblNumber").textContent = currentMode === "2D" ? t("lbl2DNum") : t("lbl3DNum");
       document.getElementById("lblDate").textContent = t("lblDate");
       document.getElementById("saveNumBtn").textContent = t("saveNumBtn");
+      document.getElementById("saveAllPermBtn").textContent = t("saveAllPermBtn");
+      document.getElementById("copySummaryBtn").textContent = t("copySummaryBtn");
 
       document.getElementById("tableTitle").textContent = t("tableTitle");
       document.getElementById("tableHint").textContent = t("tableHint");
@@ -1362,6 +1802,7 @@
         mainDash.classList.add("hidden");
         pill.classList.add("hidden");
         logoutBtn.classList.add("hidden");
+        renderSavedAccounts();
         updateDirectLinks(null, null);
         return;
       }
@@ -1378,13 +1819,19 @@
 
       build2DGrid();
       build3DGrid();
+      renderPermBox();
       updateDirectLinks(latest2D, latest3D);
       renderTable();
     }
 
+    window.addEventListener("online", updateNetStatus);
+    window.addEventListener("offline", updateNetStatus);
+    updateNetStatus();
+
     document.getElementById("dateInput").value = new Date().toISOString().slice(0, 10);
     init3DRangeSelect();
     setLang(currentLang);
+    setAuthTab(getSavedAccounts().length ? "login" : "register");
     selectMode("2D");
     setInterval(updateLiveClockAndCountdowns, 1000);
   </script>
