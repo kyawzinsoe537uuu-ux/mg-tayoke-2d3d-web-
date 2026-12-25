@@ -14,6 +14,7 @@
       --silver: #cfd8e3;
       --accent: #38bdf8;
       --accent-2: #22c55e;
+      --gold: #f59e0b;
       --danger: #ef4444;
       --border: rgba(255, 255, 255, 0.09);
     }
@@ -28,7 +29,7 @@
     }
 
     .app {
-      max-width: 760px;
+      max-width: 800px;
       margin: 0 auto;
     }
 
@@ -38,19 +39,63 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      background: linear-gradient(145deg, #1a2232, #10151f);
-      border: 1px solid var(--border);
+      background: linear-gradient(145deg, #1d2638, #0f141e);
+      border: 1px solid rgba(207, 216, 227, 0.22);
       border-radius: 16px;
-      padding: 14px 16px;
+      padding: 12px 16px;
       margin-bottom: 14px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* 3D Metallic Web Logo */
+    .web-logo-3d {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 11px;
+      border-radius: 13px;
+      background: linear-gradient(155deg, #384661, #141b29 55%, #0c1018);
+      border: 1px solid rgba(226, 232, 240, 0.45);
+      box-shadow:
+        inset 0 1px 1px rgba(255,255,255,0.45),
+        inset 0 -2px 4px rgba(0,0,0,0.6),
+        0 8px 18px rgba(0,0,0,0.65);
+    }
+    .logo-badge-2d {
+      font-size: 0.8rem;
+      font-weight: 900;
+      padding: 2px 7px;
+      border-radius: 7px;
+      color: #090d16;
+      background: linear-gradient(145deg, #ffffff, #cbd5e1 55%, #94a3b8);
+      box-shadow: 0 2px 5px rgba(0,0,0,0.45);
+    }
+    .logo-sep {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #94a3b8;
+    }
+    .logo-badge-3d {
+      font-size: 0.8rem;
+      font-weight: 900;
+      padding: 2px 7px;
+      border-radius: 7px;
+      color: #ffffff;
+      background: linear-gradient(145deg, #38bdf8, #2563eb 65%, #1d4ed8);
+      box-shadow: 0 2px 9px rgba(56, 189, 248, 0.55);
     }
 
     .brand {
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       font-weight: 800;
-      letter-spacing: 0.5px;
-      background: linear-gradient(90deg, #ffffff, var(--silver), var(--accent));
+      letter-spacing: 0.6px;
+      background: linear-gradient(135deg, #ffffff, var(--silver), var(--accent));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
@@ -78,7 +123,9 @@
       background: var(--card-2);
       transition: 0.15s ease;
     }
-    button:hover { filter: brightness(1.12); }
+    button:hover { filter: brightness(1.14); transform: translateY(-1px); }
+    button:active { transform: translateY(0); }
+
     .btn-primary {
       background: linear-gradient(135deg, #0284c7, #2563eb);
       border: none;
@@ -89,10 +136,20 @@
       border: none;
       color: #fff;
     }
+    .btn-owner {
+      background: linear-gradient(135deg, #334155, #1e293b);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fde68a;
+    }
     .btn-danger {
       background: rgba(239, 68, 68, 0.16);
       border-color: rgba(239, 68, 68, 0.4);
       color: #fca5a5;
+    }
+    .btn-roll {
+      background: linear-gradient(135deg, #334155, #1e293b);
+      border: 1px solid rgba(207, 216, 227, 0.28);
+      color: #f8fafc;
     }
 
     select, input {
@@ -104,11 +161,17 @@
     select.lang-select { width: auto; padding: 8px 10px; }
 
     .card {
-      background: var(--card);
+      background: linear-gradient(160deg, #151b26, #111620);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 16px;
       margin-bottom: 14px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+    }
+
+    .owner-card {
+      background: linear-gradient(155deg, #1d2230, #121622);
+      border: 1px solid rgba(245, 158, 11, 0.35);
     }
 
     .card-title {
@@ -140,31 +203,88 @@
     .tabs {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
+      gap: 10px;
       margin-bottom: 14px;
     }
+    .tab-btn {
+      padding: 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      border-radius: 12px;
+    }
     .tab-btn.active {
-      background: linear-gradient(135deg, #0ea5e9, #3b82f6);
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
       color: #fff;
-      border: none;
+      border: 1px solid rgba(255,255,255,0.2);
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.35);
     }
 
     .number-box {
-      background: var(--card-2);
-      border: 1px solid var(--border);
+      background: linear-gradient(145deg, #1c2434, #141a26);
+      border: 1px solid rgba(207, 216, 227, 0.14);
       border-radius: 14px;
       padding: 14px;
       text-align: center;
     }
-    .number-label { font-size: 0.85rem; color: var(--muted); }
+    .number-label { font-size: 0.85rem; color: var(--muted); font-weight: 700; }
     .number-value {
-      font-size: 2.2rem;
+      font-size: 2.3rem;
       font-weight: 900;
-      color: var(--accent);
+      background: linear-gradient(180deg, #ffffff, var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
       margin: 4px 0;
-      letter-spacing: 2px;
+      letter-spacing: 3px;
     }
     .number-date { font-size: 0.85rem; color: var(--silver); }
+
+    .time-strip {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+    @media (max-width: 540px) {
+      .time-strip { grid-template-columns: 1fr; }
+    }
+    .time-box {
+      background: #0e131d;
+      border: 1px solid rgba(207, 216, 227, 0.14);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .time-title { font-size: 0.78rem; color: var(--muted); margin-bottom: 3px; }
+    .time-val { font-size: 0.98rem; font-weight: 700; color: #fde68a; }
+
+    .drop-banner {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(15, 23, 42, 0.9));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .drop-num {
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: #7dd3fc;
+      letter-spacing: 2px;
+    }
+
+    .preview-box {
+      background: #0d121b;
+      border: 1px dashed rgba(207, 216, 227, 0.25);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-top: 12px;
+      font-size: 0.88rem;
+      color: var(--silver);
+      white-space: pre-line;
+    }
 
     .contact-bar {
       display: grid;
@@ -172,19 +292,32 @@
       gap: 10px;
       margin-top: 12px;
     }
+    @media (max-width: 540px) {
+      .contact-bar { grid-template-columns: 1fr; }
+    }
+
     .contact-link {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 9px;
       text-decoration: none;
       font-weight: 700;
-      padding: 12px;
+      padding: 12px 14px;
       border-radius: 12px;
       color: #fff;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.28);
+      transition: 0.15s ease;
     }
-    .tg-btn { background: linear-gradient(135deg, #0088cc, #005f8e); }
-    .vb-btn { background: linear-gradient(135deg, #7360f2, #5441d6); }
+    .contact-link:hover { filter: brightness(1.1); transform: translateY(-1px); }
+    .tg-btn { background: linear-gradient(135deg, #2AABEE, #1679B8); }
+    .vb-btn { background: linear-gradient(135deg, #7360F2, #543FD6); }
+
+    .icon-svg {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+    }
 
     .history-list {
       display: flex;
@@ -196,6 +329,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       background: var(--card-2);
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -224,16 +358,79 @@
 </head>
 <body>
   <div class="app">
-    <!-- TOP BAR -->
+    <!-- TOP BAR WITH 3D WEB LOGO -->
     <div class="topbar">
-      <div class="brand">SHADOW 2D / 3D</div>
+      <div class="brand-wrap">
+        <div class="web-logo-3d" aria-label="2D 3D Web Logo">
+          <span class="logo-badge-2d">2D</span>
+          <span class="logo-sep">/</span>
+          <span class="logo-badge-3d">3D</span>
+        </div>
+        <div class="brand">SHADOW 2D / 3D</div>
+      </div>
       <div class="top-actions">
         <span id="userPill" class="user-pill hidden"></span>
+        <button id="ownerToggleBtn" class="btn-owner" onclick="toggleOwnerLogin()"></button>
         <select id="langSelect" class="lang-select" onchange="setLang(this.value)">
           <option value="my">မြန်မာ</option>
           <option value="en">English</option>
         </select>
         <button id="logoutBtn" class="btn-danger hidden" onclick="logoutAccount()"></button>
+      </div>
+    </div>
+
+    <!-- OWNER PIN PROMPT (ONLY SHOWN WHEN CLICKED) -->
+    <div id="ownerPinCard" class="card owner-card hidden">
+      <div class="card-title">
+        <span id="ownerPinTitle"></span>
+      </div>
+      <p id="ownerPinDesc" class="muted" style="margin-bottom: 10px;"></p>
+      <div class="grid-2">
+        <div>
+          <label id="lblOwnerPin" for="ownerPinInput"></label>
+          <input id="ownerPinInput" type="password" inputmode="numeric" placeholder="••••••" />
+        </div>
+        <div style="display:flex; align-items:flex-end; gap:8px;">
+          <button id="ownerUnlockBtn" class="btn-primary" onclick="unlockOwnerPanel()"></button>
+          <button id="ownerCancelBtn" onclick="closeOwnerPinCard()"></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- OWNER-ONLY SCHEDULE EDITOR (ONLY VISIBLE TO OWNER) -->
+    <div id="ownerPanelCard" class="card owner-card hidden">
+      <div class="card-title">
+        <span id="ownerPanelTitle"></span>
+        <button id="ownerLockBtn" class="btn-danger" style="padding:6px 12px; font-size:0.82rem;" onclick="lockOwnerPanel()"></button>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <label id="lbl2DResultTime" for="in2DResultTime"></label>
+          <input id="in2DResultTime" type="text" placeholder="04:30 PM" />
+        </div>
+        <div>
+          <label id="lbl2DCutoffTime" for="in2DCutoffTime"></label>
+          <input id="in2DCutoffTime" type="text" placeholder="04:15 PM" />
+        </div>
+        <div>
+          <label id="lbl3DResultTime" for="in3DResultTime"></label>
+          <input id="in3DResultTime" type="text" placeholder="04:30 PM" />
+        </div>
+        <div>
+          <label id="lbl3DCutoffTime" for="in3DCutoffTime"></label>
+          <input id="in3DCutoffTime" type="text" placeholder="04:00 PM" />
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top: 12px;">
+        <div>
+          <label id="lblNewPin" for="inNewOwnerPin"></label>
+          <input id="inNewOwnerPin" type="text" inputmode="numeric" placeholder="741852" />
+        </div>
+        <div style="display:flex; align-items:flex-end;">
+          <button id="saveOwnerSettingsBtn" class="btn-success" style="width:100%;" onclick="saveOwnerSettings()"></button>
+        </div>
       </div>
     </div>
 
@@ -246,11 +443,11 @@
       <div class="grid-2">
         <div>
           <label id="lblName" for="accName"></label>
-          <input id="accName" type="text" placeholder="Kyaw Zin Soe / ကျော်ဇင်စိုး" />
+          <input id="accName" type="text" placeholder="" />
         </div>
         <div>
           <label id="lblPhone" for="accPhone"></label>
-          <input id="accPhone" type="tel" placeholder="09xxxxxxxxx" />
+          <input id="accPhone" type="tel" placeholder="" />
         </div>
       </div>
       <div style="margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap;">
@@ -260,7 +457,7 @@
 
     <!-- MAIN 2D / 3D DASHBOARD -->
     <div id="mainDashboard" class="hidden">
-      <!-- Latest 2D & 3D Display -->
+      <!-- Latest 2D & 3D Display + Schedule + Quick Send -->
       <div class="card">
         <div class="card-title">
           <span id="latestTitle"></span>
@@ -278,42 +475,87 @@
           </div>
         </div>
 
+        <!-- Result Time & Cutoff Time Display -->
+        <div class="time-strip">
+          <div class="time-box">
+            <div id="dispResultTimeLabel" class="time-title"></div>
+            <div id="dispResultTimeVal" class="time-val">-</div>
+          </div>
+          <div class="time-box">
+            <div id="dispCutoffTimeLabel" class="time-title"></div>
+            <div id="dispCutoffTimeVal" class="time-val">-</div>
+          </div>
+        </div>
+
+        <div id="sendPreview" class="preview-box"></div>
+
         <!-- Direct Telegram & Viber Buttons -->
         <div class="contact-bar">
           <a id="tgLinkBtn" class="contact-link tg-btn" href="https://t.me/Xghksj" target="_blank" rel="noopener">
-            <span>✈️</span>
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.12.02-1.96 1.25-5.54 3.66-.52.36-1 .53-1.42.52-.47-.01-1.37-.26-2.03-.48-.82-.27-1.47-.42-1.42-.88.03-.24.37-.49 1.02-.74 3.98-1.73 6.64-2.88 7.97-3.44 3.8-1.58 4.59-1.86 5.1-1.87.11 0 .37.03.54.17.14.12.18.28.2.4-.01.06.01.24 0 .37z"/>
+            </svg>
             <span id="tgBtnText"></span>
           </a>
+
           <a id="vbLinkBtn" class="contact-link vb-btn" href="viber://chat?number=%2B959694300545" target="_blank" rel="noopener">
-            <span>📞</span>
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M19.4 3.2C17.4 1.6 14.3 1.5 11.7 1.5 7.4 1.5 4 4.4 3.8 8.9c-.1 2.7.7 5.2 2.4 7l-.5 3.3c-.1.4.3.7.7.5l3.6-1.4c1.3.4 2.7.6 4.1.6 5.2 0 8.8-3.5 8.8-8.3 0-2.6-1.3-4.9-3.6-6.4zm-1.6 11.9c-.3.8-1.5 1.5-2.3 1.6-.6.1-1.4.2-4.1-.9-3.4-1.4-5.6-4.8-5.8-5-.2-.2-1.4-1.9-1.4-3.6 0-1.7.9-2.5 1.2-2.9.3-.3.7-.4 1-.4h.7c.2 0 .6-.1.9.7.3.8 1.1 2.7 1.2 2.9.1.2.1.4 0 .6-.1.2-.2.4-.4.6-.2.2-.4.5-.6.7-.2.2-.4.4-.2.8.2.4 1 1.6 2.1 2.6 1.5 1.3 2.7 1.7 3.1 1.9.4.2.6.1.8-.1.2-.2.9-1.1 1.2-1.4.2-.4.5-.3.9-.2.4.1 2.4 1.1 2.8 1.3.4.2.7.3.8.5.1.2.1 1.1-.2 1.9z"/>
+            </svg>
             <span id="vbBtnText"></span>
           </a>
         </div>
       </div>
 
-      <!-- Mode Switcher (2D / 3D) -->
+      <!-- Mode Switcher: Clicking 2D drops 2D number, Clicking 3D drops 3D number -->
       <div class="tabs">
-        <button id="tab2D" class="tab-btn active" onclick="switchMode('2D')"></button>
-        <button id="tab3D" class="tab-btn" onclick="switchMode('3D')"></button>
+        <button id="tab2D" class="tab-btn active" onclick="selectAndDrop('2D')"></button>
+        <button id="tab3D" class="tab-btn" onclick="selectAndDrop('3D')"></button>
       </div>
 
-      <!-- Submit 2D / 3D Number with Date -->
+      <!-- Dropped Number & Entry Form -->
       <div class="card">
+        <div class="drop-banner">
+          <div>
+            <div id="droppedLabel" class="muted"></div>
+            <div id="droppedValue" class="drop-num">--</div>
+          </div>
+          <button id="redropBtn" class="btn-roll" onclick="dropNumber(currentMode)"></button>
+        </div>
+
         <div class="card-title">
           <span id="entryCardTitle"></span>
         </div>
         <div class="grid-2">
           <div>
             <label id="lblNumber" for="numInput"></label>
-            <input id="numInput" type="text" maxlength="3" inputmode="numeric" placeholder="00 - 99 / 000 - 999" />
+            <input id="numInput" type="text" maxlength="2" inputmode="numeric" placeholder="" oninput="updateLiveSendPreview()" />
           </div>
           <div>
             <label id="lblDate" for="dateInput"></label>
-            <input id="dateInput" type="date" />
+            <input id="dateInput" type="date" onchange="updateLiveSendPreview()" />
           </div>
         </div>
+
         <div style="margin-top: 12px; display: flex; gap: 10px; flex-wrap: wrap;">
           <button id="saveNumBtn" class="btn-success" onclick="saveNumberEntry()"></button>
+        </div>
+
+        <!-- View numbers & send directly to Telegram or Viber -->
+        <div class="contact-bar" style="margin-top: 14px;">
+          <a id="tgSubmitBtn" class="contact-link tg-btn" href="https://t.me/Xghksj" target="_blank" rel="noopener">
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.12.02-1.96 1.25-5.54 3.66-.52.36-1 .53-1.42.52-.47-.01-1.37-.26-2.03-.48-.82-.27-1.47-.42-1.42-.88.03-.24.37-.49 1.02-.74 3.98-1.73 6.64-2.88 7.97-3.44 3.8-1.58 4.59-1.86 5.1-1.87.11 0 .37.03.54.17.14.12.18.28.2.4-.01.06.01.24 0 .37z"/>
+            </svg>
+            <span id="tgSubmitText"></span>
+          </a>
+
+          <a id="vbSubmitBtn" class="contact-link vb-btn" href="viber://chat?number=%2B959694300545" target="_blank" rel="noopener">
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M19.4 3.2C17.4 1.6 14.3 1.5 11.7 1.5 7.4 1.5 4 4.4 3.8 8.9c-.1 2.7.7 5.2 2.4 7l-.5 3.3c-.1.4.3.7.7.5l3.6-1.4c1.3.4 2.7.6 4.1.6 5.2 0 8.8-3.5 8.8-8.3 0-2.6-1.3-4.9-3.6-6.4zm-1.6 11.9c-.3.8-1.5 1.5-2.3 1.6-.6.1-1.4.2-4.1-.9-3.4-1.4-5.6-4.8-5.8-5-.2-.2-1.4-1.9-1.4-3.6 0-1.7.9-2.5 1.2-2.9.3-.3.7-.4 1-.4h.7c.2 0 .6-.1.9.7.3.8 1.1 2.7 1.2 2.9.1.2.1.4 0 .6-.1.2-.2.4-.4.6-.2.2-.4.5-.6.7-.2.2-.4.4-.2.8.2.4 1 1.6 2.1 2.6 1.5 1.3 2.7 1.7 3.1 1.9.4.2.6.1.8-.1.2-.2.9-1.1 1.2-1.4.2-.4.5-.3.9-.2.4.1 2.4 1.1 2.8 1.3.4.2.7.3.8.5.1.2.1 1.1-.2 1.9z"/>
+            </svg>
+            <span id="vbSubmitText"></span>
+          </a>
         </div>
       </div>
 
@@ -331,8 +573,32 @@
     const TELEGRAM_USERNAME = "Xghksj";
     const VIBER_PHONE_INTL = "+959694300545";
 
+    const DEFAULT_OWNER_CONFIG = {
+      pin: "741852",
+      result2D: "04:30 PM",
+      cutoff2D: "04:15 PM",
+      result3D: "04:30 PM",
+      cutoff3D: "04:00 PM"
+    };
+
     const i18n = {
       my: {
+        ownerToggleBtn: "Owner",
+        ownerPinTitle: "Owner ဝင်ရန် (PIN)",
+        ownerPinDesc: "Owner ကိုယ်တိုင်သာ ဝင်ရောက်ပြင်ဆင်နိုင်ပါသည်။",
+        lblOwnerPin: "Owner PIN",
+        ownerUnlockBtn: "ဖွင့်မည်",
+        ownerCancelBtn: "ပိတ်မည်",
+        ownerPanelTitle: "Owner ထိန်းချုပ်ခန်း (ဂဏန်းထွက်ချိန် & နောက်ဆုံးချိန်)",
+        ownerLockBtn: "သိမ်းပြီးပိတ်မည်",
+        lbl2DResultTime: "2D ဂဏန်းထွက်ချိန်",
+        lbl2DCutoffTime: "2D တင်ရန်နောက်ဆုံးချိန်",
+        lbl3DResultTime: "3D ဂဏန်းထွက်ချိန်",
+        lbl3DCutoffTime: "3D တင်ရန်နောက်ဆုံးချိန်",
+        lblNewPin: "Owner PIN အသစ်ပြောင်းရန်",
+        saveOwnerSettingsBtn: "အချိန်များ သိမ်းမည်",
+        dispResultTimeLabel: "ဂဏန်းထွက်ချိန် (Result Time)",
+        dispCutoffTimeLabel: "တင်ရန်နောက်ဆုံးချိန် (Cutoff Time)",
         authTitle: "အကောင့်ဖွင့်ရန် / ဝင်ရန်",
         authDesc: "နာမည်နှင့် ဖုန်းနံပါတ်ထည့်ပြီး အကောင့်တန်းဖွင့်နိုင်ပါသည်။",
         lblName: "နာမည် (Name)",
@@ -342,22 +608,46 @@
         latestTitle: "နောက်ဆုံးရ 2D / 3D ဂဏန်းများ",
         tab2D: "2D ဂဏန်းတင်ရန်",
         tab3D: "3D ဂဏန်းတင်ရန်",
+        dropped2D: "ကျလာသော 2D ဂဏန်း (2D)",
+        dropped3D: "ကျလာသော 3D ဂဏန်း (3D)",
+        redropBtn: "ဂဏန်းထပ်ကျစေရန်",
         entry2DTitle: "2D ဂဏန်းနှင့် ရက်စွဲ ထည့်ရန်",
         entry3DTitle: "3D ဂဏန်းနှင့် ရက်စွဲ ထည့်ရန်",
         lbl2DNum: "2D ဂဏန်း (၂ လုံး)",
         lbl3DNum: "3D ဂဏန်း (၃ လုံး)",
         lblDate: "ရက်စွဲ (Date)",
-        saveNumBtn: "သိမ်းမည်",
+        saveNumBtn: "မှတ်တမ်းထဲ သိမ်းမည်",
         historyTitle: "မှတ်တမ်းစာရင်း (2D / 3D)",
         tgBtnText: "Telegram သို့ သွားမည်",
         vbBtnText: "Viber သို့ သွားမည်",
+        tgSubmitText: "ဂဏန်းကြည့်ပြီး Telegram တင်မည်",
+        vbSubmitText: "ဂဏန်းကြည့်ပြီး Viber တင်မည်",
         emptyHistory: "မှတ်တမ်း မရှိသေးပါ။",
         errAccount: "နာမည်နှင့် ဖုန်းနံပါတ် မှန်ကန်စွာ ထည့်ပါ။",
-        err2D: "2D ဂဏန်းကို ဂဏန်း ၂ လုံး (ဥပမာ 25) ထည့်ပါ။",
-        err3D: "3D ဂဏန်းကို ဂဏန်း ၃ လုံး (ဥပမာ 512) ထည့်ပါ။",
-        errDate: "ရက်စွဲ ရွေးချယ်ပါ။"
+        err2D: "2D ဂဏန်းကို ဂဏန်း ၂ လုံး ထည့်ပါ။",
+        err3D: "3D ဂဏန်းကို ဂဏန်း ၃ လုံး ထည့်ပါ။",
+        errDate: "ရက်စွဲ ရွေးချယ်ပါ။",
+        errPin: "Owner PIN မှားယွင်းနေပါသည်။",
+        savedOwner: "Owner အချိန်များ သိမ်းဆည်းပြီးပါပြီ။",
+        previewPrefix: "ပို့မည့် ဂဏန်းအချက်အလက်"
       },
       en: {
+        ownerToggleBtn: "Owner",
+        ownerPinTitle: "Owner Access (PIN)",
+        ownerPinDesc: "Only the Owner can update draw and cutoff times.",
+        lblOwnerPin: "Owner PIN",
+        ownerUnlockBtn: "Unlock",
+        ownerCancelBtn: "Cancel",
+        ownerPanelTitle: "Owner Control Panel (Result & Cutoff Times)",
+        ownerLockBtn: "Save & Lock",
+        lbl2DResultTime: "2D Result Time",
+        lbl2DCutoffTime: "2D Cutoff Time",
+        lbl3DResultTime: "3D Result Time",
+        lbl3DCutoffTime: "3D Cutoff Time",
+        lblNewPin: "New Owner PIN",
+        saveOwnerSettingsBtn: "Save Schedule",
+        dispResultTimeLabel: "Result Time",
+        dispCutoffTimeLabel: "Cutoff Time",
         authTitle: "Create / Sign In Account",
         authDesc: "Enter your name and phone number to access your account immediately.",
         lblName: "Name",
@@ -367,28 +657,104 @@
         latestTitle: "Latest 2D / 3D Numbers",
         tab2D: "2D Number Entry",
         tab3D: "3D Number Entry",
+        dropped2D: "Dropped 2D Number",
+        dropped3D: "Dropped 3D Number",
+        redropBtn: "Drop Again",
         entry2DTitle: "Add 2D Number & Date",
         entry3DTitle: "Add 3D Number & Date",
         lbl2DNum: "2D Number (2 digits)",
         lbl3DNum: "3D Number (3 digits)",
         lblDate: "Date",
-        saveNumBtn: "Save Entry",
+        saveNumBtn: "Save to History",
         historyTitle: "Saved History (2D / 3D)",
-        tgBtnText: "Open Telegram",
-        vbBtnText: "Open Viber",
+        tgBtnText: "Go to Telegram",
+        vbBtnText: "Go to Viber",
+        tgSubmitText: "Review & Send to Telegram",
+        vbSubmitText: "Review & Send to Viber",
         emptyHistory: "No entries saved yet.",
         errAccount: "Please enter both your name and phone number.",
-        err2D: "Please enter a valid 2-digit 2D number (e.g. 25).",
-        err3D: "Please enter a valid 3-digit 3D number (e.g. 512).",
-        errDate: "Please select a date."
+        err2D: "Please enter a valid 2-digit 2D number.",
+        err3D: "Please enter a valid 3-digit 3D number.",
+        errDate: "Please select a date.",
+        errPin: "Incorrect Owner PIN.",
+        savedOwner: "Owner schedule settings saved.",
+        previewPrefix: "Number Summary to Send"
       }
     };
 
     let currentLang = localStorage.getItem("shadow_2d3d_lang") || "my";
     let currentMode = "2D";
+    let dropped2D = "";
+    let dropped3D = "";
+    let isOwnerUnlocked = false;
 
     function t(key) {
       return (i18n[currentLang] && i18n[currentLang][key]) || i18n.my[key] || key;
+    }
+
+    function getOwnerConfig() {
+      try {
+        const raw = JSON.parse(localStorage.getItem("shadow_2d3d_owner_cfg") || "{}");
+        return { ...DEFAULT_OWNER_CONFIG, ...raw };
+      } catch {
+        return { ...DEFAULT_OWNER_CONFIG };
+      }
+    }
+
+    function setOwnerConfig(cfg) {
+      localStorage.setItem("shadow_2d3d_owner_cfg", JSON.stringify(cfg));
+    }
+
+    function toggleOwnerLogin() {
+      if (isOwnerUnlocked) {
+        document.getElementById("ownerPanelCard").classList.toggle("hidden");
+        return;
+      }
+      document.getElementById("ownerPinInput").value = "";
+      document.getElementById("ownerPinCard").classList.remove("hidden");
+      document.getElementById("ownerPinInput").focus();
+    }
+
+    function closeOwnerPinCard() {
+      document.getElementById("ownerPinCard").classList.add("hidden");
+    }
+
+    function unlockOwnerPanel() {
+      const entered = document.getElementById("ownerPinInput").value.trim();
+      const cfg = getOwnerConfig();
+      if (entered !== cfg.pin) {
+        alert(t("errPin"));
+        return;
+      }
+      isOwnerUnlocked = true;
+      document.getElementById("ownerPinCard").classList.add("hidden");
+      document.getElementById("in2DResultTime").value = cfg.result2D;
+      document.getElementById("in2DCutoffTime").value = cfg.cutoff2D;
+      document.getElementById("in3DResultTime").value = cfg.result3D;
+      document.getElementById("in3DCutoffTime").value = cfg.cutoff3D;
+      document.getElementById("inNewOwnerPin").value = cfg.pin;
+      document.getElementById("ownerPanelCard").classList.remove("hidden");
+    }
+
+    function saveOwnerSettings() {
+      const prev = getOwnerConfig();
+      const nextPin = (document.getElementById("inNewOwnerPin").value || "").trim() || prev.pin;
+      const updated = {
+        pin: nextPin,
+        result2D: (document.getElementById("in2DResultTime").value || "").trim() || prev.result2D,
+        cutoff2D: (document.getElementById("in2DCutoffTime").value || "").trim() || prev.cutoff2D,
+        result3D: (document.getElementById("in3DResultTime").value || "").trim() || prev.result3D,
+        cutoff3D: (document.getElementById("in3DCutoffTime").value || "").trim() || prev.cutoff3D
+      };
+      setOwnerConfig(updated);
+      alert(t("savedOwner"));
+      renderAll();
+    }
+
+    function lockOwnerPanel() {
+      saveOwnerSettings();
+      isOwnerUnlocked = false;
+      document.getElementById("ownerPanelCard").classList.add("hidden");
     }
 
     function setLang(lang) {
@@ -433,18 +799,50 @@
 
     function logoutAccount() {
       localStorage.removeItem("shadow_2d3d_account");
+      document.getElementById("accName").value = "";
+      document.getElementById("accPhone").value = "";
       renderAll();
     }
 
-    function switchMode(mode) {
+    function randomDigits(len) {
+      const max = Math.pow(10, len);
+      const n = Math.floor(Math.random() * max);
+      return String(n).padStart(len, "0");
+    }
+
+    function dropNumber(mode) {
+      if (mode === "2D") {
+        dropped2D = randomDigits(2);
+        document.getElementById("numInput").value = dropped2D;
+        document.getElementById("droppedValue").textContent = dropped2D;
+      } else {
+        dropped3D = randomDigits(3);
+        document.getElementById("numInput").value = dropped3D;
+        document.getElementById("droppedValue").textContent = dropped3D;
+      }
+      updateLiveSendPreview();
+    }
+
+    function selectAndDrop(mode) {
       currentMode = mode;
       document.getElementById("tab2D").classList.toggle("active", mode === "2D");
       document.getElementById("tab3D").classList.toggle("active", mode === "3D");
+
       const input = document.getElementById("numInput");
-      input.value = "";
       input.maxLength = mode === "2D" ? 2 : 3;
-      input.placeholder = mode === "2D" ? "00 - 99" : "000 - 999";
+      input.placeholder = "";
+
       applyTexts();
+      dropNumber(mode);
+      renderScheduleDisplay();
+    }
+
+    function renderScheduleDisplay() {
+      const cfg = getOwnerConfig();
+      const resTime = currentMode === "2D" ? cfg.result2D : cfg.result3D;
+      const cutTime = currentMode === "2D" ? cfg.cutoff2D : cfg.cutoff3D;
+      document.getElementById("dispResultTimeVal").textContent = `${currentMode} • ${resTime}`;
+      document.getElementById("dispCutoffTimeVal").textContent = `${currentMode} • ${cutTime}`;
     }
 
     function saveNumberEntry() {
@@ -476,7 +874,6 @@
         by: acc ? acc.name : ""
       });
       saveEntries(entries);
-      document.getElementById("numInput").value = "";
       renderAll();
     }
 
@@ -486,22 +883,65 @@
       renderAll();
     }
 
-    function updateDirectLinks(latest2D, latest3D) {
+    function buildSummaryMessage(latest2D, latest3D) {
       const acc = getAccount();
-      const info2D = latest2D ? `2D: ${latest2D.number} (${latest2D.date})` : "2D: --";
-      const info3D = latest3D ? `3D: ${latest3D.number} (${latest3D.date})` : "3D: ---";
-      const who = acc ? ` | ${acc.name} (${acc.phone})` : "";
-      const msg = encodeURIComponent(`${info2D} | ${info3D}${who}`);
+      const cfg = getOwnerConfig();
+      const inputNum = (document.getElementById("numInput").value || "").trim();
+      const inputDate = document.getElementById("dateInput").value || new Date().toISOString().slice(0, 10);
 
-      document.getElementById("tgLinkBtn").href =
-        `https://t.me/${encodeURIComponent(TELEGRAM_USERNAME)}?text=${msg}`;
+      const active2D = currentMode === "2D" && inputNum ? `${inputNum} (${inputDate})` : (latest2D ? `${latest2D.number} (${latest2D.date})` : "--");
+      const active3D = currentMode === "3D" && inputNum ? `${inputNum} (${inputDate})` : (latest3D ? `${latest3D.number} (${latest3D.date})` : "---");
+      const activeRes = currentMode === "2D" ? cfg.result2D : cfg.result3D;
+      const activeCut = currentMode === "2D" ? cfg.cutoff2D : cfg.cutoff3D;
+      const userLine = acc ? `${acc.name} (${acc.phone})` : "";
 
+      return `${t("previewPrefix")}:\n2D: ${active2D}\n3D: ${active3D}\n${t("dispResultTimeLabel")}: ${activeRes}\n${t("dispCutoffTimeLabel")}: ${activeCut}${userLine ? `\nUser: ${userLine}` : ""}`;
+    }
+
+    function updateDirectLinks(latest2D, latest3D) {
+      const msgText = buildSummaryMessage(latest2D, latest3D);
+      const encoded = encodeURIComponent(msgText);
+
+      const tgHref = `https://t.me/${encodeURIComponent(TELEGRAM_USERNAME)}?text=${encoded}`;
       const cleanViber = VIBER_PHONE_INTL.replace(/[^+\d]/g, "");
-      document.getElementById("vbLinkBtn").href =
-        `viber://chat?number=${encodeURIComponent(cleanViber)}`;
+      const vbHref = `viber://chat?number=${encodeURIComponent(cleanViber)}`;
+
+      document.getElementById("tgLinkBtn").href = tgHref;
+      document.getElementById("tgSubmitBtn").href = tgHref;
+      document.getElementById("vbLinkBtn").href = vbHref;
+      document.getElementById("vbSubmitBtn").href = vbHref;
+
+      const previewEl = document.getElementById("sendPreview");
+      if (previewEl) {
+        previewEl.textContent = msgText;
+      }
+    }
+
+    function updateLiveSendPreview() {
+      const entries = getEntries();
+      const latest2D = entries.find(e => e.type === "2D") || null;
+      const latest3D = entries.find(e => e.type === "3D") || null;
+      updateDirectLinks(latest2D, latest3D);
     }
 
     function applyTexts() {
+      document.getElementById("ownerToggleBtn").textContent = t("ownerToggleBtn");
+      document.getElementById("ownerPinTitle").textContent = t("ownerPinTitle");
+      document.getElementById("ownerPinDesc").textContent = t("ownerPinDesc");
+      document.getElementById("lblOwnerPin").textContent = t("lblOwnerPin");
+      document.getElementById("ownerUnlockBtn").textContent = t("ownerUnlockBtn");
+      document.getElementById("ownerCancelBtn").textContent = t("ownerCancelBtn");
+      document.getElementById("ownerPanelTitle").textContent = t("ownerPanelTitle");
+      document.getElementById("ownerLockBtn").textContent = t("ownerLockBtn");
+      document.getElementById("lbl2DResultTime").textContent = t("lbl2DResultTime");
+      document.getElementById("lbl2DCutoffTime").textContent = t("lbl2DCutoffTime");
+      document.getElementById("lbl3DResultTime").textContent = t("lbl3DResultTime");
+      document.getElementById("lbl3DCutoffTime").textContent = t("lbl3DCutoffTime");
+      document.getElementById("lblNewPin").textContent = t("lblNewPin");
+      document.getElementById("saveOwnerSettingsBtn").textContent = t("saveOwnerSettingsBtn");
+      document.getElementById("dispResultTimeLabel").textContent = t("dispResultTimeLabel");
+      document.getElementById("dispCutoffTimeLabel").textContent = t("dispCutoffTimeLabel");
+
       document.getElementById("authTitle").textContent = t("authTitle");
       document.getElementById("authDesc").textContent = t("authDesc");
       document.getElementById("lblName").textContent = t("lblName");
@@ -511,18 +951,23 @@
       document.getElementById("latestTitle").textContent = t("latestTitle");
       document.getElementById("tab2D").textContent = t("tab2D");
       document.getElementById("tab3D").textContent = t("tab3D");
-      document.getElementById("entryCardTitle").textContent =
-        currentMode === "2D" ? t("entry2DTitle") : t("entry3DTitle");
-      document.getElementById("lblNumber").textContent =
-        currentMode === "2D" ? t("lbl2DNum") : t("lbl3DNum");
+      document.getElementById("droppedLabel").textContent = currentMode === "2D" ? t("dropped2D") : t("dropped3D");
+      document.getElementById("droppedValue").textContent = currentMode === "2D" ? (dropped2D || "--") : (dropped3D || "---");
+      document.getElementById("redropBtn").textContent = t("redropBtn");
+      document.getElementById("entryCardTitle").textContent = currentMode === "2D" ? t("entry2DTitle") : t("entry3DTitle");
+      document.getElementById("lblNumber").textContent = currentMode === "2D" ? t("lbl2DNum") : t("lbl3DNum");
       document.getElementById("lblDate").textContent = t("lblDate");
       document.getElementById("saveNumBtn").textContent = t("saveNumBtn");
       document.getElementById("historyTitle").textContent = t("historyTitle");
       document.getElementById("tgBtnText").textContent = t("tgBtnText");
       document.getElementById("vbBtnText").textContent = t("vbBtnText");
+      document.getElementById("tgSubmitText").textContent = t("tgSubmitText");
+      document.getElementById("vbSubmitText").textContent = t("vbSubmitText");
     }
 
     function renderAll() {
+      renderScheduleDisplay();
+
       const acc = getAccount();
       const authCard = document.getElementById("authCard");
       const mainDash = document.getElementById("mainDashboard");
@@ -575,7 +1020,7 @@
 
     document.getElementById("dateInput").value = new Date().toISOString().slice(0, 10);
     setLang(currentLang);
-    switchMode("2D");
+    selectAndDrop("2D");
   </script>
 </body>
 </html>
