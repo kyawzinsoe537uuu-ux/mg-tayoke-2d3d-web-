@@ -29,7 +29,7 @@
     }
 
     .app {
-      max-width: 800px;
+      max-width: 820px;
       margin: 0 auto;
     }
 
@@ -179,6 +179,7 @@
       font-weight: 700;
       margin-bottom: 12px;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
@@ -319,32 +320,84 @@
       flex-shrink: 0;
     }
 
-    .history-list {
+    /* 2D / 3D Number Table Styles */
+    .filter-row {
       display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-top: 10px;
+      flex-wrap: wrap;
+      gap: 6px;
     }
-    .history-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      background: var(--card-2);
+    .filter-btn {
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      border-radius: 999px;
+      background: #0e131d;
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .filter-btn.active {
+      background: rgba(56, 189, 248, 0.2);
+      color: #e0f2fe;
+      border-color: rgba(56, 189, 248, 0.55);
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 10px 12px;
+      background: #0d121b;
+    }
+    table.num-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 440px;
       font-size: 0.9rem;
     }
+    .num-table th, .num-table td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .num-table th {
+      background: #141c2b;
+      color: var(--silver);
+      font-weight: 700;
+      font-size: 0.83rem;
+      white-space: nowrap;
+    }
+    .num-table tbody tr:hover {
+      background: rgba(56, 189, 248, 0.07);
+      cursor: pointer;
+    }
+    .num-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
     .badge {
+      display: inline-block;
       padding: 3px 8px;
       border-radius: 999px;
       font-size: 0.78rem;
-      font-weight: 700;
-      background: rgba(56, 189, 248, 0.16);
-      color: var(--accent);
-      margin-right: 6px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
     }
+    .badge-2d {
+      background: rgba(203, 213, 225, 0.18);
+      color: #f8fafc;
+      border: 1px solid rgba(203, 213, 225, 0.35);
+    }
+    .badge-3d {
+      background: rgba(56, 189, 248, 0.18);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+    }
+    .num-cell {
+      font-size: 1.12rem;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      color: #ffffff;
+    }
+
     .muted { color: var(--muted); font-size: 0.85rem; }
     .hidden { display: none; }
     .user-pill {
@@ -559,12 +612,32 @@
         </div>
       </div>
 
-      <!-- Saved History -->
+      <!-- 2D & 3D NUMBER TABLE -->
       <div class="card">
         <div class="card-title">
-          <span id="historyTitle"></span>
+          <span id="tableTitle"></span>
+          <div class="filter-row">
+            <button id="fltAll" class="filter-btn active" onclick="setTableFilter('ALL')"></button>
+            <button id="flt2D" class="filter-btn" onclick="setTableFilter('2D')">2D</button>
+            <button id="flt3D" class="filter-btn" onclick="setTableFilter('3D')">3D</button>
+          </div>
         </div>
-        <div id="historyList" class="history-list"></div>
+        <p id="tableHint" class="muted" style="margin-bottom: 10px;"></p>
+
+        <div class="table-wrap">
+          <table class="num-table">
+            <thead>
+              <tr>
+                <th id="thType"></th>
+                <th id="thNumber"></th>
+                <th id="thDate"></th>
+                <th id="thBy"></th>
+                <th id="thAction" style="text-align:right;"></th>
+              </tr>
+            </thead>
+            <tbody id="numberTableBody"></tbody>
+          </table>
+        </div>
       </div>
     </div>
   </div>
@@ -616,13 +689,20 @@
         lbl2DNum: "2D ဂဏန်း (၂ လုံး)",
         lbl3DNum: "3D ဂဏန်း (၃ လုံး)",
         lblDate: "ရက်စွဲ (Date)",
-        saveNumBtn: "မှတ်တမ်းထဲ သိမ်းမည်",
-        historyTitle: "မှတ်တမ်းစာရင်း (2D / 3D)",
+        saveNumBtn: "ဇယားထဲ သိမ်းမည်",
+        tableTitle: "ဂဏန်းကြည့်ရန် ဇယား (2D / 3D)",
+        tableHint: "ဇယားထဲက ဂဏန်းတစ်ခုခုကို နှိပ်ရင် ပို့မည့်အချက်အလက်ထဲ အလိုအလျောက် ထည့်ပေးပါမည်။",
+        fltAll: "အားလုံး",
+        thType: "အမျိုးအစား",
+        thNumber: "ဂဏန်း",
+        thDate: "ရက်စွဲ",
+        thBy: "နာမည်",
+        thAction: "ဖျက်ရန်",
         tgBtnText: "Telegram သို့ သွားမည်",
         vbBtnText: "Viber သို့ သွားမည်",
         tgSubmitText: "ဂဏန်းကြည့်ပြီး Telegram တင်မည်",
         vbSubmitText: "ဂဏန်းကြည့်ပြီး Viber တင်မည်",
-        emptyHistory: "မှတ်တမ်း မရှိသေးပါ။",
+        emptyHistory: "ဇယားထဲတွင် ဂဏန်း မရှိသေးပါ။",
         errAccount: "နာမည်နှင့် ဖုန်းနံပါတ် မှန်ကန်စွာ ထည့်ပါ။",
         err2D: "2D ဂဏန်းကို ဂဏန်း ၂ လုံး ထည့်ပါ။",
         err3D: "3D ဂဏန်းကို ဂဏန်း ၃ လုံး ထည့်ပါ။",
@@ -665,13 +745,20 @@
         lbl2DNum: "2D Number (2 digits)",
         lbl3DNum: "3D Number (3 digits)",
         lblDate: "Date",
-        saveNumBtn: "Save to History",
-        historyTitle: "Saved History (2D / 3D)",
+        saveNumBtn: "Save to Table",
+        tableTitle: "2D / 3D Number Table",
+        tableHint: "Tap any row in the table to load that number into your Telegram / Viber summary.",
+        fltAll: "All",
+        thType: "Type",
+        thNumber: "Number",
+        thDate: "Date",
+        thBy: "Name",
+        thAction: "Delete",
         tgBtnText: "Go to Telegram",
         vbBtnText: "Go to Viber",
         tgSubmitText: "Review & Send to Telegram",
         vbSubmitText: "Review & Send to Viber",
-        emptyHistory: "No entries saved yet.",
+        emptyHistory: "No numbers in the table yet.",
         errAccount: "Please enter both your name and phone number.",
         err2D: "Please enter a valid 2-digit 2D number.",
         err3D: "Please enter a valid 3-digit 3D number.",
@@ -684,6 +771,7 @@
 
     let currentLang = localStorage.getItem("shadow_2d3d_lang") || "my";
     let currentMode = "2D";
+    let tableFilter = "ALL";
     let dropped2D = "";
     let dropped3D = "";
     let isOwnerUnlocked = false;
@@ -877,10 +965,34 @@
       renderAll();
     }
 
-    function deleteEntry(id) {
+    function deleteEntry(id, event) {
+      if (event) event.stopPropagation();
       const entries = getEntries().filter(item => item.id !== id);
       saveEntries(entries);
       renderAll();
+    }
+
+    function pickFromTable(type, number, date) {
+      currentMode = type;
+      document.getElementById("tab2D").classList.toggle("active", type === "2D");
+      document.getElementById("tab3D").classList.toggle("active", type === "3D");
+      const input = document.getElementById("numInput");
+      input.maxLength = type === "2D" ? 2 : 3;
+      input.value = number;
+      document.getElementById("dateInput").value = date;
+      if (type === "2D") dropped2D = number;
+      else dropped3D = number;
+      applyTexts();
+      renderScheduleDisplay();
+      updateLiveSendPreview();
+    }
+
+    function setTableFilter(flt) {
+      tableFilter = flt;
+      document.getElementById("fltAll").classList.toggle("active", flt === "ALL");
+      document.getElementById("flt2D").classList.toggle("active", flt === "2D");
+      document.getElementById("flt3D").classList.toggle("active", flt === "3D");
+      renderTable();
     }
 
     function buildSummaryMessage(latest2D, latest3D) {
@@ -958,11 +1070,47 @@
       document.getElementById("lblNumber").textContent = currentMode === "2D" ? t("lbl2DNum") : t("lbl3DNum");
       document.getElementById("lblDate").textContent = t("lblDate");
       document.getElementById("saveNumBtn").textContent = t("saveNumBtn");
-      document.getElementById("historyTitle").textContent = t("historyTitle");
+
+      document.getElementById("tableTitle").textContent = t("tableTitle");
+      document.getElementById("tableHint").textContent = t("tableHint");
+      document.getElementById("fltAll").textContent = t("fltAll");
+      document.getElementById("thType").textContent = t("thType");
+      document.getElementById("thNumber").textContent = t("thNumber");
+      document.getElementById("thDate").textContent = t("thDate");
+      document.getElementById("thBy").textContent = t("thBy");
+      document.getElementById("thAction").textContent = t("thAction");
+
       document.getElementById("tgBtnText").textContent = t("tgBtnText");
       document.getElementById("vbBtnText").textContent = t("vbBtnText");
       document.getElementById("tgSubmitText").textContent = t("tgSubmitText");
       document.getElementById("vbSubmitText").textContent = t("vbSubmitText");
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById("numberTableBody");
+      const allEntries = getEntries();
+      const filtered = tableFilter === "ALL"
+        ? allEntries
+        : allEntries.filter(e => e.type === tableFilter);
+
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="5" class="muted" style="text-align:center; padding:18px;">${t("emptyHistory")}</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(item => `
+        <tr onclick="pickFromTable('${item.type}', '${item.number}', '${item.date}')">
+          <td>
+            <span class="badge ${item.type === '2D' ? 'badge-2d' : 'badge-3d'}">${item.type}</span>
+          </td>
+          <td class="num-cell">${item.number}</td>
+          <td style="color:var(--silver);">${item.date}</td>
+          <td class="muted">${item.by || "-"}</td>
+          <td style="text-align:right;">
+            <button class="btn-danger" style="padding:4px 10px; font-size:0.8rem;" onclick="deleteEntry(${item.id}, event)">✕</button>
+          </td>
+        </tr>
+      `).join("");
     }
 
     function renderAll() {
@@ -999,23 +1147,7 @@
       document.getElementById("latest3DDate").textContent = latest3D ? latest3D.date : "-";
 
       updateDirectLinks(latest2D, latest3D);
-
-      const listEl = document.getElementById("historyList");
-      if (!entries.length) {
-        listEl.innerHTML = `<div class="muted">${t("emptyHistory")}</div>`;
-        return;
-      }
-
-      listEl.innerHTML = entries.map(item => `
-        <div class="history-item">
-          <div>
-            <span class="badge">${item.type}</span>
-            <strong style="font-size:1.05rem;">${item.number}</strong>
-            <span class="muted" style="margin-left:8px;">📅 ${item.date}</span>
-          </div>
-          <button class="btn-danger" style="padding:5px 10px; font-size:0.8rem;" onclick="deleteEntry(${item.id})">✕</button>
-        </div>
-      `).join("");
+      renderTable();
     }
 
     document.getElementById("dateInput").value = new Date().toISOString().slice(0, 10);
