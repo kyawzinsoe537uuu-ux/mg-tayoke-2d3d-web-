@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SHADOW 2D / 3D LIVE</title>
+  <title>မောင်တရုတ် 2D 3D</title>
   <style>
     :root {
       --bg: #0b0e14;
@@ -93,7 +93,7 @@
     .brand {
       font-size: 1.12rem;
       font-weight: 800;
-      letter-spacing: 0.6px;
+      letter-spacing: 0.4px;
       background: linear-gradient(135deg, #ffffff, var(--silver), var(--accent));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -214,30 +214,10 @@
       box-shadow: 0 6px 18px rgba(37, 99, 235, 0.35);
     }
 
-    .number-box {
-      background: linear-gradient(145deg, #1c2434, #141a26);
-      border: 1px solid rgba(207, 216, 227, 0.14);
-      border-radius: 14px;
-      padding: 14px;
-      text-align: center;
-    }
-    .number-label { font-size: 0.85rem; color: var(--muted); font-weight: 700; }
-    .number-value {
-      font-size: 2.3rem;
-      font-weight: 900;
-      background: linear-gradient(180deg, #ffffff, var(--accent));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin: 4px 0;
-      letter-spacing: 3px;
-    }
-    .number-date { font-size: 0.85rem; color: var(--silver); }
-
     .time-strip {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 10px;
-      margin-top: 12px;
     }
     @media (max-width: 540px) {
       .time-strip { grid-template-columns: 1fr; }
@@ -251,7 +231,6 @@
     .time-title { font-size: 0.78rem; color: var(--muted); margin-bottom: 3px; }
     .time-val { font-size: 0.98rem; font-weight: 700; color: #fde68a; }
 
-    /* 2D & 3D NUMBER TABLES (10x10 Grid) */
     .grid-num-wrap {
       background: #090c12;
       border: 1px solid rgba(207, 216, 227, 0.22);
@@ -481,7 +460,7 @@
           <span class="logo-sep">/</span>
           <span class="logo-badge-3d">3D</span>
         </div>
-        <div class="brand">SHADOW 2D / 3D</div>
+        <div class="brand">မောင်တရုတ် 2D 3D</div>
       </div>
       <div class="top-actions">
         <span id="userPill" class="user-pill hidden"></span>
@@ -558,11 +537,11 @@
       <div class="grid-2">
         <div>
           <label id="lblName" for="accName"></label>
-          <input id="accName" type="text" placeholder="" />
+          <input id="accName" type="text" placeholder="" autocomplete="off" />
         </div>
         <div>
           <label id="lblPhone" for="accPhone"></label>
-          <input id="accPhone" type="tel" placeholder="" />
+          <input id="accPhone" type="tel" placeholder="" autocomplete="off" />
         </div>
       </div>
       <div style="margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap;">
@@ -572,24 +551,8 @@
 
     <!-- MAIN 2D / 3D DASHBOARD -->
     <div id="mainDashboard" class="hidden">
-      <!-- Latest 2D & 3D Display + Schedule + Quick Send -->
+      <!-- Schedule & Quick Contact Card -->
       <div class="card">
-        <div class="card-title">
-          <span id="latestTitle"></span>
-        </div>
-        <div class="grid-2">
-          <div class="number-box">
-            <div class="number-label">2D</div>
-            <div id="latest2D" class="number-value">--</div>
-            <div id="latest2DDate" class="number-date">-</div>
-          </div>
-          <div class="number-box">
-            <div class="number-label">3D</div>
-            <div id="latest3D" class="number-value">---</div>
-            <div id="latest3DDate" class="number-date">-</div>
-          </div>
-        </div>
-
         <div class="time-strip">
           <div class="time-box">
             <div id="dispResultTimeLabel" class="time-title"></div>
@@ -603,7 +566,6 @@
 
         <div id="sendPreview" class="preview-box"></div>
 
-        <!-- Direct Telegram & Viber Buttons -->
         <div class="contact-bar">
           <a id="tgLinkBtn" class="contact-link tg-btn" href="https://t.me/Xghksj" target="_blank" rel="noopener">
             <svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -634,7 +596,7 @@
         <div id="grid2DFooter" class="grid-num-footer">စုစုပေါင်း 100 လုံး (00–99)</div>
       </div>
 
-      <!-- 3D NUMBER TABLE (000 - 999) WITHOUT "အပိုင်း 1 / 10" -->
+      <!-- 3D NUMBER TABLE (000 - 999) -->
       <div id="grid3DSection" class="grid-num-wrap hidden">
         <div class="grid-num-header">3D NUMBER TABLE</div>
         <div class="grid-num-sub">000 – 999</div>
@@ -752,7 +714,6 @@
         lblPhone: "ဖုန်းနံပါတ် (Phone Number)",
         createAccBtn: "အကောင့်ဖွင့်မည်",
         logoutBtn: "ထွက်မည်",
-        latestTitle: "နောက်ဆုံးရ 2D / 3D ဂဏန်းများ",
         tab2D: "2D ဂဏန်းတင်ရန်",
         tab3D: "3D ဂဏန်းတင်ရန်",
         grid2DFooter: "စုစုပေါင်း 100 လုံး (00–99)",
@@ -809,7 +770,6 @@
         lblPhone: "Phone Number",
         createAccBtn: "Create Account",
         logoutBtn: "Logout",
-        latestTitle: "Latest 2D / 3D Numbers",
         tab2D: "2D Number Entry",
         tab3D: "3D Number Entry",
         grid2DFooter: "Total 100 Numbers (00–99)",
@@ -848,7 +808,7 @@
     let currentLang = localStorage.getItem("shadow_2d3d_lang") || "my";
     let currentMode = "2D";
     let tableFilter = "ALL";
-    let current3DRange = 0; // 0..9 (000-099 ... 900-999)
+    let current3DRange = 0;
     let isOwnerUnlocked = false;
 
     function t(key) {
@@ -967,7 +927,6 @@
       renderAll();
     }
 
-    /* Build 2D 00-99 Grid */
     function build2DGrid() {
       const container = document.getElementById("grid2DContainer");
       const currentVal = (document.getElementById("numInput").value || "").trim();
@@ -980,7 +939,6 @@
       container.innerHTML = html;
     }
 
-    /* Build 3D Range Select & 100-number Grid */
     function init3DRangeSelect() {
       const sel = document.getElementById("range3DSelect");
       let opts = "";
@@ -1210,7 +1168,6 @@
       document.getElementById("lblPhone").textContent = t("lblPhone");
       document.getElementById("createAccBtn").textContent = t("createAccBtn");
       document.getElementById("logoutBtn").textContent = t("logoutBtn");
-      document.getElementById("latestTitle").textContent = t("latestTitle");
       document.getElementById("tab2D").textContent = t("tab2D");
       document.getElementById("tab3D").textContent = t("tab3D");
       document.getElementById("grid2DFooter").textContent = t("grid2DFooter");
@@ -1291,11 +1248,6 @@
       const entries = getEntries();
       const latest2D = entries.find(e => e.type === "2D") || null;
       const latest3D = entries.find(e => e.type === "3D") || null;
-
-      document.getElementById("latest2D").textContent = latest2D ? latest2D.number : "--";
-      document.getElementById("latest2DDate").textContent = latest2D ? latest2D.date : "-";
-      document.getElementById("latest3D").textContent = latest3D ? latest3D.number : "---";
-      document.getElementById("latest3DDate").textContent = latest3D ? latest3D.date : "-";
 
       build2DGrid();
       build3DGrid();
