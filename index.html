@@ -60,6 +60,7 @@
       display: flex;
       align-items: center;
       gap: 12px;
+      flex-wrap: wrap;
     }
 
     .web-logo-3d {
@@ -105,6 +106,25 @@
       background: linear-gradient(135deg, #ffffff, var(--silver), #f5d77f);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+    }
+
+    .hero-emblem-card {
+      background: linear-gradient(155deg, #1b1116, #0d121c 65%, #090c12);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .hero-emblem-svg {
+      width: 100%;
+      max-width: 440px;
+      height: auto;
+      display: block;
+      border-radius: 12px;
     }
 
     .net-badge {
@@ -270,7 +290,6 @@
       font-weight: 600;
     }
 
-    /* LIVE CLOCK BAR */
     .live-bar {
       display: flex;
       flex-wrap: wrap;
@@ -374,26 +393,6 @@
       box-shadow: 0 6px 18px rgba(212, 175, 55, 0.28);
     }
 
-    .quick-strip {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-bottom: 12px;
-    }
-    .quick-chip {
-      padding: 6px 11px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      border-radius: 999px;
-      background: #121926;
-      color: var(--silver);
-      border: 1px solid rgba(212, 175, 55, 0.28);
-    }
-    .quick-chip:hover {
-      border-color: var(--gold);
-      color: #f5d77f;
-    }
-
     .grid-num-wrap {
       background: #090c12;
       border: 1px solid rgba(207, 216, 227, 0.18);
@@ -415,7 +414,6 @@
       color: var(--silver);
       margin-bottom: 12px;
     }
-    .range-select-wrap { margin-bottom: 12px; }
     .grid-10 {
       display: grid;
       grid-template-columns: repeat(10, minmax(0, 1fr));
@@ -423,6 +421,11 @@
     }
     @media (max-width: 560px) {
       .grid-10 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    }
+    .grid-3d-scroll {
+      max-height: 460px;
+      overflow-y: auto;
+      padding-right: 4px;
     }
     .cell-num {
       padding: 10px 4px;
@@ -452,29 +455,6 @@
       color: var(--muted);
       font-size: 0.85rem;
       margin-top: 10px;
-    }
-    .pager-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 12px;
-      gap: 10px;
-    }
-    .pager-btn {
-      padding: 8px 18px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.9rem;
-    }
-    .pager-btn.next {
-      background: #ffffff;
-      color: #0b0e14;
-      border: none;
-    }
-    .pager-btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-      transform: none;
     }
 
     .r-box {
@@ -636,9 +616,7 @@
           <span class="logo-sep">/</span>
           <span class="logo-badge-3d">3D</span>
         </div>
-        <div>
-          <div class="brand">မောင်တရုတ် 2D 3D</div>
-        </div>
+        <div class="brand">မောင်တရုတ် 2D 3D</div>
         <span id="netBadge" class="net-badge">ONLINE</span>
       </div>
       <div class="top-actions">
@@ -650,6 +628,52 @@
         </select>
         <button id="logoutBtn" class="btn-danger hidden" onclick="logoutAccount()"></button>
       </div>
+    </div>
+
+    <!-- CUSTOM WEB LOGO EMBLEM (မောင်တရုတ် 2D / 3D) -->
+    <div class="hero-emblem-card">
+      <svg class="hero-emblem-svg" viewBox="0 0 640 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="မောင်တရုတ် 2D 3D Logo">
+        <defs>
+          <radialGradient id="bgGlow" cx="50%" cy="45%" r="65%">
+            <stop offset="0%" stop-color="#2a121b" />
+            <stop offset="55%" stop-color="#111624" />
+            <stop offset="100%" stop-color="#07090e" />
+          </radialGradient>
+          <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fff0a8" />
+            <stop offset="45%" stop-color="#d4af37" />
+            <stop offset="100%" stop-color="#8a6411" />
+          </linearGradient>
+          <linearGradient id="crimsonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ff4d4d" />
+            <stop offset="100%" stop-color="#991b1b" />
+          </linearGradient>
+          <linearGradient id="silverGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#ffffff" />
+            <stop offset="100%" stop-color="#cbd5e1" />
+          </linearGradient>
+        </defs>
+        <rect x="6" y="6" width="628" height="228" rx="22" fill="url(#bgGlow)" stroke="url(#goldGrad)" stroke-width="3" />
+        <rect x="16" y="16" width="608" height="208" rx="16" fill="none" stroke="rgba(212,175,55,0.28)" stroke-width="1.5" />
+
+        <path d="M294 58 L306 32 L320 48 L334 28 L348 48 L362 32 L374 58 Z" fill="url(#goldGrad)" stroke="#422006" stroke-width="2" stroke-linejoin="round" />
+        <circle cx="334" cy="46" r="4" fill="#ef4444" />
+
+        <path d="M78 135 Q150 55 245 92" fill="none" stroke="url(#crimsonGrad)" stroke-width="5" stroke-linecap="round" opacity="0.85" />
+        <path d="M562 135 Q490 55 395 92" fill="none" stroke="url(#crimsonGrad)" stroke-width="5" stroke-linecap="round" opacity="0.85" />
+
+        <text x="320" y="114" text-anchor="middle" font-family="'Noto Sans Myanmar', system-ui, sans-serif" font-size="48" font-weight="900" fill="url(#goldGrad)" stroke="#1a090d" stroke-width="2.5">မောင်တရုတ်</text>
+
+        <rect x="218" y="134" width="90" height="44" rx="11" fill="url(#silverGrad)" stroke="#0f172a" stroke-width="2" />
+        <text x="263" y="164" text-anchor="middle" font-family="system-ui, sans-serif" font-size="25" font-weight="900" fill="#090d16">2D</text>
+
+        <text x="320" y="164" text-anchor="middle" font-family="system-ui, sans-serif" font-size="24" font-weight="900" fill="url(#goldGrad)">/</text>
+
+        <rect x="332" y="134" width="90" height="44" rx="11" fill="url(#goldGrad)" stroke="#0f172a" stroke-width="2" />
+        <text x="377" y="164" text-anchor="middle" font-family="system-ui, sans-serif" font-size="25" font-weight="900" fill="#090d16">3D</text>
+
+        <text x="320" y="204" text-anchor="middle" font-family="'Noto Sans Myanmar', system-ui, sans-serif" font-size="14" font-weight="700" fill="#9aa6b8" letter-spacing="1.2">EXECUTIVE DEMO PORTAL</text>
+      </svg>
     </div>
 
     <!-- INSTALL APP / ADD TO HOME SCREEN BAR -->
@@ -665,7 +689,7 @@
       <div class="grid-2">
         <div>
           <label id="lblOwnerPin" for="ownerPinInput"></label>
-          <input id="ownerPinInput" type="password" inputmode="numeric" placeholder="••••••" />
+          <input id="ownerPinInput" type="password" inputmode="numeric" placeholder="••••" />
         </div>
         <div style="display:flex; align-items:flex-end; gap:8px;">
           <button id="ownerUnlockBtn" class="btn-primary" onclick="unlockOwnerPanel()"></button>
@@ -703,7 +727,7 @@
       <div class="grid-2" style="margin-top: 12px;">
         <div>
           <label id="lblNewPin" for="inNewOwnerPin"></label>
-          <input id="inNewOwnerPin" type="text" inputmode="numeric" placeholder="741852" />
+          <input id="inNewOwnerPin" type="text" inputmode="numeric" placeholder="2009" />
         </div>
         <div style="display:flex; align-items:flex-end;">
           <button id="saveOwnerSettingsBtn" class="btn-success" style="width:100%;" onclick="saveOwnerSettings()"></button>
@@ -782,10 +806,6 @@
 
         <div id="sendPreview" class="preview-box"></div>
 
-        <div style="margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px;">
-          <button type="button" id="copySummaryBtn" class="btn-gold" onclick="copySummaryText()"></button>
-        </div>
-
         <div class="contact-bar">
           <a id="tgLinkBtn" class="contact-link tg-btn" href="https://t.me/Xghksj" target="_blank" rel="noopener">
             <svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -812,30 +832,16 @@
       <!-- 2D NUMBER TABLE (00 - 99) -->
       <div id="grid2DSection" class="grid-num-wrap">
         <div class="grid-num-header">2D NUMBER TABLE</div>
-        <div class="quick-strip">
-          <button type="button" class="quick-chip" onclick="pickRandom2D()">🎲 ကျပန်း ၁ လုံး</button>
-          <button type="button" class="quick-chip" onclick="pickRandomApu()">✨ အပူးကျပန်း</button>
-        </div>
         <div id="grid2DContainer" class="grid-10"></div>
         <div id="grid2DFooter" class="grid-num-footer">စုစုပေါင်း 100 လုံး (00–99)</div>
       </div>
 
-      <!-- 3D NUMBER TABLE (000 - 999) -->
+      <!-- 3D NUMBER TABLE (000 - 999 - ALL 1000 NUMBERS) -->
       <div id="grid3DSection" class="grid-num-wrap hidden">
         <div class="grid-num-header">3D NUMBER TABLE</div>
-        <div class="grid-num-sub">000 – 999</div>
-        <div class="quick-strip">
-          <button type="button" class="quick-chip" onclick="pickRandom3D()">🎲 ကျပန်း ၃ လုံး</button>
-        </div>
-        <div class="range-select-wrap">
-          <select id="range3DSelect" onchange="change3DRange(Number(this.value))"></select>
-        </div>
-        <div id="grid3DContainer" class="grid-10"></div>
-        <div id="grid3DFooter" class="grid-num-footer">ဂဏန်း 100 လုံး</div>
-        <div class="pager-row">
-          <button id="prev3DBtn" type="button" class="pager-btn" onclick="step3DRange(-1)">ရှေ့</button>
-          <button id="next3DBtn" type="button" class="pager-btn next" onclick="step3DRange(1)">နောက်</button>
-        </div>
+        <div id="grid3DSub" class="grid-num-sub">စုစုပေါင်း 1000 လုံး (000 – 999)</div>
+        <div id="grid3DContainer" class="grid-10 grid-3d-scroll"></div>
+        <div id="grid3DFooter" class="grid-num-footer">စုစုပေါင်း 1000 လုံး (000–999)</div>
       </div>
 
       <!-- ENTRY FORM -->
@@ -917,7 +923,7 @@
     const VIBER_PHONE_INTL = "+959694300545";
 
     const DEFAULT_OWNER_CONFIG = {
-      pin: "741852",
+      pin: "2009",
       result2D: "04:30 PM",
       cutoff2D: "04:15 PM",
       result3D: "04:30 PM",
@@ -962,9 +968,8 @@
         tab2D: "2D ဂဏန်းတင်ရန်",
         tab3D: "3D ဂဏန်းတင်ရန်",
         grid2DFooter: "စုစုပေါင်း 100 လုံး (00–99)",
-        grid3DFooter: "ဂဏန်း 100 လုံး",
-        prev3DBtn: "ရှေ့",
-        next3DBtn: "နောက်",
+        grid3DSub: "စုစုပေါင်း 1000 လုံး (000 – 999)",
+        grid3DFooter: "စုစုပေါင်း 1000 လုံး (000–999)",
         entry2DTitle: "2D ဂဏန်းတင်ရန် / ရက်စွဲထည့်ရန်",
         entry3DTitle: "3D ဂဏန်းတင်ရန် / ရက်စွဲထည့်ရန်",
         lbl2DNum: "2D ဂဏန်း (၂ လုံး)",
@@ -972,8 +977,6 @@
         lblDate: "ရက်စွဲ (Date)",
         saveNumBtn: "ဇယားထဲ သိမ်းမည်",
         saveAllPermBtn: "R အကွက်အားလုံး သိမ်းမည်",
-        copySummaryBtn: "📋 စာသား ကူးယူမည်",
-        copiedToast: "စာသားကို ကူးယူပြီးပါပြီ။",
         tableTitle: "မှတ်တမ်းဇယား (2D / 3D)",
         tableHint: "ဇယားထဲက ဂဏန်းတစ်ခုခုကို နှိပ်ရင် ပို့မည့်အချက်အလက်ထဲ အလိုအလျောက် ထည့်ပေးပါမည်။",
         fltAll: "အားလုံး",
@@ -1039,9 +1042,8 @@
         tab2D: "2D Number Entry",
         tab3D: "3D Number Entry",
         grid2DFooter: "Total 100 Numbers (00–99)",
-        grid3DFooter: "100 Numbers",
-        prev3DBtn: "Prev",
-        next3DBtn: "Next",
+        grid3DSub: "Total 1,000 Numbers (000 – 999)",
+        grid3DFooter: "Total 1,000 Numbers (000–999)",
         entry2DTitle: "2D Number Entry & Date",
         entry3DTitle: "3D Number Entry & Date",
         lbl2DNum: "2D Number (2 digits)",
@@ -1049,8 +1051,6 @@
         lblDate: "Date",
         saveNumBtn: "Save to Table",
         saveAllPermBtn: "Save All R Permutations",
-        copySummaryBtn: "📋 Copy Summary",
-        copiedToast: "Summary copied to clipboard.",
         tableTitle: "Saved History Table (2D / 3D)",
         tableHint: "Tap any row in the table to load that number into your Telegram / Viber summary.",
         fltAll: "All",
@@ -1084,7 +1084,6 @@
     let currentLang = localStorage.getItem("shadow_2d3d_lang") || "my";
     let currentMode = "2D";
     let tableFilter = "ALL";
-    let current3DRange = 0;
     let isOwnerUnlocked = false;
     let currentAuthTab = "register";
     let deferredInstallPrompt = null;
@@ -1457,59 +1456,16 @@
       container.innerHTML = html;
     }
 
-    function init3DRangeSelect() {
-      const sel = document.getElementById("range3DSelect");
-      let opts = "";
-      for (let g = 0; g < 10; g++) {
-        const start = String(g * 100).padStart(3, "0");
-        const end = String(g * 100 + 99).padStart(3, "0");
-        opts += `<option value="${g}">${start} – ${end}</option>`;
-      }
-      sel.innerHTML = opts;
-      sel.value = String(current3DRange);
-    }
-
     function build3DGrid() {
       const container = document.getElementById("grid3DContainer");
       const currentVal = (document.getElementById("numInput").value || "").trim();
-      const base = current3DRange * 100;
       let html = "";
-      for (let i = 0; i < 100; i++) {
-        const num = String(base + i).padStart(3, "0");
+      for (let i = 0; i < 1000; i++) {
+        const num = String(i).padStart(3, "0");
         const isSel = currentMode === "3D" && currentVal === num;
         html += `<button type="button" class="cell-num ${isSel ? "selected" : ""}" onclick="pickGridNumber('3D', '${num}')">${num}</button>`;
       }
       container.innerHTML = html;
-      document.getElementById("range3DSelect").value = String(current3DRange);
-      document.getElementById("prev3DBtn").disabled = current3DRange <= 0;
-      document.getElementById("next3DBtn").disabled = current3DRange >= 9;
-    }
-
-    function change3DRange(idx) {
-      current3DRange = Math.max(0, Math.min(9, idx));
-      build3DGrid();
-    }
-
-    function step3DRange(delta) {
-      change3DRange(current3DRange + delta);
-    }
-
-    function pickRandom2D() {
-      const num = String(Math.floor(Math.random() * 100)).padStart(2, "0");
-      pickGridNumber("2D", num);
-    }
-
-    function pickRandomApu() {
-      const d = Math.floor(Math.random() * 10);
-      const num = `${d}${d}`;
-      pickGridNumber("2D", num);
-    }
-
-    function pickRandom3D() {
-      const val = Math.floor(Math.random() * 1000);
-      current3DRange = Math.floor(val / 100);
-      build3DGrid();
-      pickGridNumber("3D", String(val).padStart(3, "0"));
     }
 
     function getPermutations3D(str) {
@@ -1696,12 +1652,8 @@
       document.getElementById("dateInput").value = date;
       document.getElementById("grid2DSection").classList.toggle("hidden", type !== "2D");
       document.getElementById("grid3DSection").classList.toggle("hidden", type !== "3D");
-      if (type === "3D") {
-        current3DRange = Math.floor(Number(number) / 100) || 0;
-        build3DGrid();
-      } else {
-        build2DGrid();
-      }
+      if (type === "3D") build3DGrid();
+      else build2DGrid();
       document.getElementById("entrySectionCard").classList.remove("hidden");
       renderPermBox();
       applyTexts();
@@ -1730,26 +1682,6 @@
       const userLine = acc ? `${acc.name} (${acc.phone})` : "";
 
       return `${t("previewPrefix")}:\n2D: ${active2D}\n3D: ${active3D}\n${t("dispResultTimeLabel")}: ${activeRes}\n${t("dispCutoffTimeLabel")}: ${activeCut}${userLine ? `\nUser: ${userLine}` : ""}`;
-    }
-
-    function copySummaryText() {
-      const text = document.getElementById("sendPreview").textContent || "";
-      if (!text) return;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => alert(t("copiedToast"))).catch(() => fallbackCopy(text));
-      } else {
-        fallbackCopy(text);
-      }
-    }
-
-    function fallbackCopy(text) {
-      const ta = document.createElement("textarea");
-      ta.value = text;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand("copy");
-      document.body.removeChild(ta);
-      alert(t("copiedToast"));
     }
 
     function exportOfflineBackup() {
@@ -1855,15 +1787,13 @@
       document.getElementById("tab2D").textContent = t("tab2D");
       document.getElementById("tab3D").textContent = t("tab3D");
       document.getElementById("grid2DFooter").textContent = t("grid2DFooter");
+      document.getElementById("grid3DSub").textContent = t("grid3DSub");
       document.getElementById("grid3DFooter").textContent = t("grid3DFooter");
-      document.getElementById("prev3DBtn").textContent = t("prev3DBtn");
-      document.getElementById("next3DBtn").textContent = t("next3DBtn");
       document.getElementById("entryCardTitle").textContent = currentMode === "2D" ? t("entry2DTitle") : t("entry3DTitle");
       document.getElementById("lblNumber").textContent = currentMode === "2D" ? t("lbl2DNum") : t("lbl3DNum");
       document.getElementById("lblDate").textContent = t("lblDate");
       document.getElementById("saveNumBtn").textContent = t("saveNumBtn");
       document.getElementById("saveAllPermBtn").textContent = t("saveAllPermBtn");
-      document.getElementById("copySummaryBtn").textContent = t("copySummaryBtn");
 
       document.getElementById("tableTitle").textContent = t("tableTitle");
       document.getElementById("tableHint").textContent = t("tableHint");
@@ -1950,7 +1880,6 @@
     setupPwaManifestAndWorker();
 
     document.getElementById("dateInput").value = new Date().toISOString().slice(0, 10);
-    init3DRangeSelect();
     setLang(currentLang);
     setAuthTab(getSavedAccounts().length ? "login" : "register");
     selectMode("2D");
